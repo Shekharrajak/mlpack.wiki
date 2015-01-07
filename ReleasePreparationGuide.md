@@ -10,6 +10,7 @@ There are some things to be done before a release which are easy to forget but s
 5.  Ensure authors/copyright files are correct in tags/mlpack-x.y.z/.
 6.  Modify CMakeLists.txt so the default is DEBUG=OFF and PROFILE=OFF.
 7.  Change PROJECT_NUMBER to x.y.z in Doxyfile.
+8.  Update versions in `src/mlpack/core/util/version.hpp`.
 8.  Remove any features which are not meant to be released.
 9.  Update `src/mlpack/CMakeLists.txt` so that VERSION and SOVERSION are right.
 10.  Add license to all files.
