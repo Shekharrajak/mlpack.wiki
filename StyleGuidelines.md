@@ -231,3 +231,11 @@ Not everyone that uses mlpack is an English speaker, so it's helpful to always h
 Also, be aware that not everyone reading the code will be an expert on the technique, so be sure to insert high-level comments on what the algorithm is doing (at the same time, saying `Do an eigendecomposition of X` every time you write `X.eig()` is overly verbose).  Remember that sooner or later someone will come along to maintain your code (it might even be you) and have nothing more than a basic machine learning and C++ background.
 
 As always, more comments are better than fewer comments.
+
+Citations
+---------
+
+Following a lengthy discussion in #195, consensus was that there should be
+
+* no citations in the `-h` output of any mlpack program (that is, no citations in `PROGRAM_INFO()` macros)
+* citations in comments should be in BiBTeX format (keep it simple -- author, year, pages, title, journal/conference; no need for the DOI or URL or abstract or anything)
