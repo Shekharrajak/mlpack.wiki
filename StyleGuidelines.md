@@ -224,7 +224,7 @@ double d = (double)integer;
 Comments
 --------
 
-'''Everyone has their own individual style for comments.  This section doesn't intend to hinder your own personal style (unless your style is 'no comments').'''
+**Everyone has their own individual style for comments.  This section doesn't intend to hinder your own personal style (unless your style is 'no comments').**
 
 Not everyone that uses mlpack is an English speaker, so it's helpful to always have comments that are complete sentences with proper grammar and punctuation; this should help any translation (whether done by human or machine).  So try to avoid ambiguous short phrases that are difficult to translate.
 
