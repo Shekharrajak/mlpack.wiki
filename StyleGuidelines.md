@@ -220,3 +220,14 @@ and not
 ```
 double d = (double)integer;
 ```
+
+Comments
+--------
+
+'''Everyone has their own individual style for comments.  This section doesn't intend to hinder your own personal style (unless your style is 'no comments').'''
+
+Not everyone that uses mlpack is an English speaker, so it's helpful to always have comments that are complete sentences with proper grammar and punctuation; this should help any translation (whether done by human or machine).  So try to avoid ambiguous short phrases that are difficult to translate.
+
+Also, be aware that not everyone reading the code will be an expert on the technique, so be sure to insert high-level comments on what the algorithm is doing (at the same time, saying `Do an eigendecomposition of X` every time you write `X.eig()` is overly verbose).  Remember that sooner or later someone will come along to maintain your code (it might even be you) and have nothing more than a basic machine learning and C++ background.
+
+As always, more comments are better than fewer comments.
