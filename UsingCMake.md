@@ -67,7 +67,7 @@ So, after checking out the source, the first thing to do before building **mlpac
 Also, the following options can be used to explicitly tell CMake where to find necessary libraries.  If you don't specify these options, CMake will search in default locations to try and find them.
 
 * **`ARMADILLO_INCLUDE_DIR`** - directory where Armadillo headers are located (directory with `armadillo`)
-* **`ARMADILLO_LIBRARY`** - directory with libarmadillo.so
+* **`ARMADILLO_LIBRARY`** - path to libarmadillo.so
 * **`PTHREADS_INCLUDE_DIR`** - include path of the Pthreads library
 * **`PTHREADS_LIBRARY`** - location of the Pthreads library
 * **`LAPACK_LIBRARIES`** - uncached list of libraries (using full path name) to link against to use LAPACK
