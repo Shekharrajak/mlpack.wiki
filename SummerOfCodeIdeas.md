@@ -1,11 +1,11 @@
-Ideas for Google Summer of Code 2014
+Ideas for Google Summer of Code 2015
 ====================================
 
 These are a list of ideas compiled by mlpack developers; they range from simpler code maintenance tasks to difficult machine learning algorithm implementation, which means that there are suitable ideas for a wide range of student abilities and interests.  The '''necessary knowledge:''' sections can often be replaced with "willing to learn" for the easier projects, and for some of the more difficult problems, a full understanding of the description statement and some coding knowledge is sufficient.
 
 In addition, these are not all of the possible projects which could be undertaken; new, interesting ideas are also suitable.
 
-At the bottom are a list of projects from 2013 that aren't really applicable to this year, or were done.
+At the bottom are a list of projects from 2013 and 2014 that aren't really applicable to this year, or were done.
 
 For more information on any of these projects, visit #mlpack in freenode (IRC) or email mlpack@cc.gatech.edu (see also http://lists.cc.gatech.edu/mailman/listinfo/mlpack ).
 
@@ -18,26 +18,13 @@ Implement tree types
 
 **description:** mlpack focuses heavily on dual-tree algorithms, which each rely on a type of space tree (data structure).  These tree types include kd-trees, ball trees, cover trees, vantage point trees, R trees, R* trees, metric trees, principal axis trees, k-means trees, random projection trees, Bregman ball trees, UB trees, R+ trees, Hilbert trees, X trees, segment trees, interval trees, range trees, and others.  However mlpack only really implements kd-trees and cover trees (and arguably ball trees although support isn't very stable).  This project involves implementing other tree types for mlpack.  A good project will select a handful of tree types and implement them (with tests and documentation) over the course of the summer.  The trees must be implemented according to [this example interface](http://www.mlpack.org/trac/browser/trunk/src/mlpack/core/tree/example_tree.hpp) so that they work with any type of dual-tree algorithm.  In addition, this project could possibly contain a research component -- benchmarking runtimes of dual-tree algorithms when different types of trees are used.
 
-**difficulty:** 3/10
+**difficulty:** 5/10
 
 **deliverable:** Implemented tree types and proof (via tests) that the tree types work with mlpack's dual-tree algorithms
 
 **necessary knowledge:** Data structures, C++, knowledge of memory management
 
 **relevant tickets:** #184, #275, #272, #227, #228, #289
-
-Improvement of automatic benchmarking system (collaboration with Shogun)
-------------------------------------------------------------------------
-
-**description:** Last year, the [automatic benchmarking system](http://www.mlpack.org/benchmark.html) was created as a Summer of Code project and there was sufficient interest from other libraries (including Shogun) to move it to [its own Github repository](https://www.github.com/zoq/benchmarks).  However, in some ways, the system could be improved: it only runs on one system, it does not restrict CPU resources (so that different benchmarking systems can perform the same), and it does not compare the accuracy of implementations.  Any of these three problems could be approached and the system could be improved, so that a centralized benchmarking system that worked across many libraries could be set up.  This would be useful not just to mlpack but the greater machine learning community as a whole.  In some ways this project idea is open-ended, and potential students can suggest their own improvements to the system. As mentioned in the title this is a joint project with the shogun guys, so take a look at their [description](http://www.shogun-toolbox.org/page/Events/gsoc2014_ideas#mlpack) as well.
-
-**difficulty:** 5/10
-
-**deliverable:** an improved benchmarking system (improved in the ways laid out in the student's proposal)
-
-**necessary knowledge:** familiarity with Python, a basic knowledge of machine learning techniques and a willingness to learn about other machine learning techniques.
-
-**relevant tickets:** none are open at this time
 
 More diverse build slaves (OS X and Windows)
 --------------------------------------------
@@ -78,23 +65,10 @@ Automatic bindings
 
 **relevant tickets:** #202
 
-Simulated annealing optimizer
------------------------------
-
-**description:** mlpack implements a couple of optimizers: L-BFGS, the augmented Lagrangian algorithm, and LRSDP (these are found in src/mlpack/core/optimizers/).  Often these optimizers can be plugged into various machine learning algorithms.  Simulated annealing, or the Metropolis-Hastings algorithm, could be used as an optimizer for these tasks (although it may be slow); it can avoid local minima, which is useful.
-
-**deliverable:** implemented simulated annealing optimizer which fits with all existing mlpack algorithms that use optimizers
-
-**difficulty:** 7/10
-
-**necessary knowledge:** a working knowledge of optimization techniques and simulated annealing (see the paper in Nature and maybe Hajek's convergence proof, `Cooling schedules for optimal annealing'), a good knowledge of C++ (and templates), and familiarity with the general API design of mlpack
-
-**relevant tickets:** none open at this time
-
 Fast k-centers Algorithm & Implementation
 -----------------------------------------
 
-**description:** The k-centers problem is a fundamental part of many machine learning algorithms (See Cortes & Scott, "Scalable Sparse Approximation of a Sample Mean", 2013 for a recent use of it). The basic problem is: given a set of points and integer k, choose k points that minimize the maximum distance between a point not in the set and its nearest neighbor in the set. I think the ideas underlying the Dual-Tree Boruvka MST algorithm in mlpack could be extended to provide an efficient implementation for this problem. This one is more research / algorithm oriented, but would definitely require some implementation to evaluate the idea. 
+**description:** The k-centers problem is a fundamental part of many machine learning algorithms (See Cortes & Scott, "Scalable Sparse Approximation of a Sample Mean", 2013 for a recent use of it). The basic problem is: given a set of points and integer k, choose k points that minimize the maximum distance between a point not in the set and its nearest neighbor in the set. The ideas underlying the Dual-Tree Boruvka MST algorithm in mlpack could probably be extended to provide an efficient implementation for this problem. This one is more research / algorithm oriented, but would definitely require some implementation to evaluate the idea. 
 
 **deliverable:** working, tested k-centers implementation; paper comparing it to basic Gonzales algorithm and other implementations  
 
@@ -103,32 +77,6 @@ Fast k-centers Algorithm & Implementation
 **necessary knowledge:** some understanding of geometry and spatial data structures, willingness to dive into some literature on the topic, basic C++ 
 
 **relevant tickets:** none open at this time
-
-AdaBoost implementation
------------------------
-
-**description:** AdaBoost is a well-known boosting algorithm (or ensemble algorithm) that uses an ensemble of weak classifiers to build a strong classifier.  This would be useful to have in mlpack, but mlpack does not have very many weak classifiers.  So, this project will entail implementing some weak classifiers, then implementing the AdaBoost algorithm in a way that is able to use any weak classifier (or set of weak classifiers) in mlpack.  This means there will be some API design: the exact API of an mlpack weak classifier will need to be developed and documented.
-
-**deliverable:** implemented AdaBoost algorithm with a few weak classifiers, and tests to verify their correctness
-
-**difficulty:** 8/10
-
-**necessary knowledge:** a knowledge of the AdaBoost algorithm, familiarity with the mlpack codebase and  design decisions, familiarity with C++ and templates
-
-**relevant tickets:** none open at this time
-
-Collaborative filtering package improvements
---------------------------------------------
-
-**description:** Collaborative filtering is a popular technique used in recommender systems.  As of the end of GSoC 2013, mlpack now has a collaborative filtering implementation by Mudit Raj Gupta; however, it only uses NMF as a decomposition method.  This project would entail researching other fast algorithms for collaborative filtering (such as QUIC-SVD) and implementing them in mlpack according to existing mlpack coding standards, and also in such a way that they can be used with the existing collaborative filtering framework. See also the CF page, which details Mudit's work from last year.
-
-**deliverable:** working, tested collaborative filtering implementation with extensive documentation
-
-**difficulty:** 8/10
-
-**necessary knowledge:** in-depth C++ knowledge, machine learning familiarity, familiarity with reading research whitepapers
-
-**relevant tickets:** #294
 
 Improvement of tree traversers
 ------------------------------
@@ -183,7 +131,7 @@ Refinement of MATLAB bindings
 
 **relevant tickets:** #243, #202
 
-**why not 2014?** Realistically, the automatic bindings project is far more useful and interesting, and reduces the maintenance load of bindings significantly.
+**why not this year?** Realistically, the automatic bindings project is far more useful and interesting, and reduces the maintenance load of bindings significantly.
 
 Python bindings and R bindings for mlpack
 -----------------------------------------
@@ -198,7 +146,7 @@ Python bindings and R bindings for mlpack
 
 **relevant tickets:** #202
 
-**why not 2014?** Like the MATLAB bindings, this project is superseded by automatic bindings.
+**why not this year?** Like the MATLAB bindings, this project is superseded by automatic bindings.
 
 Automatic benchmarking of mlpack methods
 ----------------------------------------
@@ -213,7 +161,7 @@ Automatic benchmarking of mlpack methods
 
 **relevant tickets:** #47, #369
 
-**why not 2014?** This project was completed as part of GSoC 2013 bv Marcus Edel.  It's very cool; see http://www.mlpack.org/benchmark.html .
+**why not this year?** This project was completed as part of GSoC 2013 bv Marcus Edel and improved in 2014 by Anand Soni.  It's very cool; see http://www.mlpack.org/benchmark.html .
 
 Packaging in Debian (and Ubuntu)
 --------------------------------
@@ -228,4 +176,4 @@ Packaging in Debian (and Ubuntu)
 
 **relevant tickets:** #327
 
-**why not 2014?** This is far too little work for a good GSoC project.  It could be part of another project, though.
+**why not this year?** This is far too little work for a good GSoC project.  It could be part of another project, though.
