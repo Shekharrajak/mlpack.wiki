@@ -1,7 +1,7 @@
 Ideas for Google Summer of Code 2015
 ====================================
 
-These are a list of ideas compiled by mlpack developers; they range from simpler code maintenance tasks to difficult machine learning algorithm implementation, which means that there are suitable ideas for a wide range of student abilities and interests.  The '''necessary knowledge:''' sections can often be replaced with "willing to learn" for the easier projects, and for some of the more difficult problems, a full understanding of the description statement and some coding knowledge is sufficient.
+These are a list of ideas compiled by mlpack developers; they range from simpler code maintenance tasks to difficult machine learning algorithm implementation, which means that there are suitable ideas for a wide range of student abilities and interests.  The "necessary knowledge" sections can often be replaced with "willing to learn" for the easier projects, and for some of the more difficult problems, a full understanding of the description statement and some coding knowledge is sufficient.
 
 In addition, these are not all of the possible projects which could be undertaken; new, interesting ideas are also suitable.
 
@@ -127,6 +127,19 @@ Fixes to MVU and low-rank semidefinite programs
 **difficulty:** 10/10
 
 **necessary knowledge:** understanding of convexity and duality, knowledge of semidefinite programs, incredible determination and perseverance
+
+Manifold learning based on spectral methods
+-------------------------------------------
+
+**description:** Many manifold learning algorithms are actually quite similar and involve solving a sparse generalized eigenvalue problem. This covers LLE, Isomap, Laplacian eigenmaps, and MDS at the very least. This project would involve implementing a general framework for spectral based manifold learning techniques, as inspired by [Bengio et al 04](http://papers.nips.cc/paper/2461-out-of-sample-extensions-for-lle-isomap-mds-eigenmaps-and-spectral-clustering.pdf). 
+
+**deliverable:** A subfolder in methods called `manifold_learning` which contains implementations of LLE (and possibly its newer variants such as Hessian LLE), Isomap, and Laplacian eigenmaps. Some test cases showing that low dimensional structure can be recovered (note: this is hard!).
+
+**difficulty:** 5/10
+
+**necessary knowledge:** knowledge of C++ and a willingness to read the relevant literature on manifold learning. 
+
+**relevant tickets:** #396
 
 Old ideas for GSoC 2013
 =======================
