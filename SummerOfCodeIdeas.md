@@ -141,6 +141,17 @@ Manifold learning based on spectral methods
 
 **relevant tickets:** #396
 
+Parallel stochastic optimization methods
+----------------------------------------
+
+**description:** Recently, with the prevalence of multicore machines, there has been a large interest in parallelizing stochastic gradient methods such as SGD and SCD. While in principle these parallel implementations are quite simple, in practice there are lots of subtle details that need to be handled. Examples include, how do I anneal my step size, how much coordination/synchronization should I use, how should I partition my data in memory for good cache locality, etc. This project would implement parallel SGD/SCD, and explore some of these design decisions. 
+
+**deliverable:** parallel implementations of stochastic gradient descent and stochastic coordinate descent, including both test cases and possibly an empirical analysis of the convergence behavior on various datasets for the issues discussed above. 
+
+**difficulty:** 5/10
+
+**necessary knowledge:** C++, experience with writing multithreaded programs, some background in convex optimization would also be helpful
+
 Old ideas for GSoC 2013
 =======================
 
