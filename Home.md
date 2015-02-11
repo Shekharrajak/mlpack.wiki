@@ -28,6 +28,6 @@ misc. reference
 
  * ReleasePreparationGuide -- List of tasks to be done when releasing MLPACK.
  * JenkinsSlaveConfiguration -- How to set up a slave for the build server.
- * SummerOfCodeIdeas -- List of ideas for Google Summer of Code 2014.
+ * SummerOfCodeIdeas -- List of ideas for Google Summer of Code 2015.
  * JenkinsUsers -- Notes on Jenkins user configuration.
  * AutomaticBenchmark -- Notes regarding the automatic benchmark system.
