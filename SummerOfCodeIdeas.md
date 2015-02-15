@@ -24,7 +24,7 @@ Redesign save/load functionality (serialization)
 
 **necessary knowledge:** Data structures, C++, basic familiarity with serialization techniques
 
-**relevant tickets:** #315, #340
+**relevant tickets:** [#315](../../issues/315), [#340](../../issues/340)
 
 Implement tree types
 --------------------
@@ -37,7 +37,7 @@ Implement tree types
 
 **necessary knowledge:** Data structures, C++, knowledge of memory management
 
-**relevant tickets:** #184, #275, #272, #227, #228, #289
+**relevant tickets:** [#184](../../issues/184), [#275](../../issues/275), [#272](../../issues/272), [#227](../../issues/227), [#228](../../issues/228), [#289](../../issues/289)
 
 More diverse build slaves (OS X and Windows)
 --------------------------------------------
@@ -63,7 +63,7 @@ Profiling for further optimization
 
 **necessary knowledge:** some machine learning familiarity, some CMake scripting
 
-**relevant tickets:** #48
+**relevant tickets:** [#48](../../issues/48)
 
 Automatic bindings
 ------------------
@@ -76,7 +76,7 @@ Automatic bindings
 
 **necessary knowledge:** a working knowledge of what bindings are and a good ability to do research on software
 
-**relevant tickets:** #202
+**relevant tickets:** [#202](../../issues/202)
 
 Fast k-centers Algorithm & Implementation
 -----------------------------------------
@@ -102,7 +102,7 @@ Improvement of tree traversers
 
 **necessary knowledge:** very in-depth C++ knowledge and understanding of tree structures; familiarity with machine learning methods is helpful
 
-**relevant tickets:** #235
+**relevant tickets:** [#235](../../issues/235)
 
 LMNN with LRSDP implementation
 ------------------------------
@@ -139,7 +139,7 @@ Manifold learning based on spectral methods
 
 **necessary knowledge:** knowledge of C++ and a willingness to read the relevant literature on manifold learning. 
 
-**relevant tickets:** #396
+**relevant tickets:** [#396](../../issues/396)
 
 Parallel stochastic optimization methods
 ----------------------------------------
@@ -183,7 +183,7 @@ Refinement of MATLAB bindings
 
 **necessary knowledge:** MATLAB familiarity and some C++
 
-**relevant tickets:** #243, #202
+**relevant tickets:** [#243](../../issues/243), [#202](../../issues/202)
 
 **why not this year?** Realistically, the automatic bindings project is far more useful and interesting, and reduces the maintenance load of bindings significantly.
 
@@ -198,7 +198,7 @@ Python bindings and R bindings for mlpack
 
 **necessary knowledge:** Python knowledge, R knowledge, and some C++; CMake knowledge would be helpful but is not necessary
 
-**relevant tickets:** #202
+**relevant tickets:** [#202](../../issues/202)
 
 **why not this year?** Like the MATLAB bindings, this project is superseded by automatic bindings.
 
@@ -213,7 +213,7 @@ Automatic benchmarking of mlpack methods
 
 **necessary knowledge:** bash scripting (or other scripting languages; Python could work), some machine learning familiarity
 
-**relevant tickets:** #47, #369
+**relevant tickets:** [#47](../../issues/47), [#369](../../issues/369)
 
 **why not this year?** This project was completed as part of GSoC 2013 bv Marcus Edel and improved in 2014 by Anand Soni.  It's very cool; see http://www.mlpack.org/benchmark.html .
 
@@ -228,6 +228,6 @@ Packaging in Debian (and Ubuntu)
 
 **necessary knowledge:** Linux familiarity, knowledge of how the open-source community works, and shell scripting
 
-**relevant tickets:** #327
+**relevant tickets:** [#327](../../issues/327)
 
 **why not this year?** This is far too little work for a good GSoC project.  It could be part of another project, though.
