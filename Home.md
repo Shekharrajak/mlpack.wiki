@@ -15,19 +15,16 @@ All of these should be available in your distribution's package manager.
 developer reference
 -------------------
 
- * UsingCMake -- Tutorial for using/modifying our CMake configuration.
- * WindowsBuild -- Tutorial for compiling **mlpack** on Windows.
- * NewStyleGuidelines -- Coding style guidelines followed in **mlpack** code.
+ * [[Using CMake|UsingCMake]] -- Tutorial for using/modifying our CMake configuration.
+ * Windows Build -- Tutorial for compiling **mlpack** on Windows.
+ * [[New Style Guidelines|StyleGuidelines]] -- Coding style guidelines followed in **mlpack** code.
  * [The Future of mlpack](http://www.igglybob.com/mlpack_future.pdf) -- **mlpack** design goals document (from 2010).
  * [Armadillo](http://arma.sourceforge.net) -- Project website for Armadillo; includes documentation.
  * [Jenkins](http://big.cc.gt.atl.ga.us) -- mlpack build server.
- * CompetingLibraries -- Information about competing libraries.
 
 misc. reference
 ---------------
 
- * ReleasePreparationGuide -- List of tasks to be done when releasing MLPACK.
- * JenkinsSlaveConfiguration -- How to set up a slave for the build server.
- * SummerOfCodeIdeas -- List of ideas for Google Summer of Code 2015.
- * JenkinsUsers -- Notes on Jenkins user configuration.
- * AutomaticBenchmark -- Notes regarding the automatic benchmark system.
+ * [[Release Preparation Guide|ReleasePreparationGuide]] -- List of tasks to be done when releasing MLPACK.
+ * [[Jenkins Slave Configuration|JenkinsSlaveConfiguration]] -- How to set up a slave for the build server.
+ * [[Summer Of Code Ideas|SummerOfCodeIdeas]] -- List of ideas for Google Summer of Code 2015.
