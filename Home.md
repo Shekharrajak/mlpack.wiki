@@ -25,6 +25,6 @@ developer reference
 misc. reference
 ---------------
 
- * [[Release Preparation Guide|ReleasePreparationGuide]] -- List of tasks to be done when releasing MLPACK.
+ * [[Release Preparation Guide|ReleasePreparationGuide]] -- List of tasks to be done when releasing **mlpack**.
  * [[Jenkins Slave Configuration|JenkinsSlaveConfiguration]] -- How to set up a slave for the build server.
  * [[Summer Of Code Ideas|SummerOfCodeIdeas]] -- List of ideas for Google Summer of Code 2015.
