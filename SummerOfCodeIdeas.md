@@ -215,7 +215,7 @@ Automatic benchmarking of mlpack methods
 
 **relevant tickets:** [#47](../../issues/47), [#369](../../issues/369)
 
-**why not this year?** This project was completed as part of GSoC 2013 bv Marcus Edel and improved in 2014 by Anand Soni.  It's very cool; see http://www.mlpack.org/benchmark.html .
+**why not this year?** This project was completed as part of GSoC 2013 by Marcus Edel and improved in 2014 by Anand Soni.  It's very cool; see http://www.mlpack.org/benchmark.html .
 
 Packaging in Debian (and Ubuntu)
 --------------------------------
