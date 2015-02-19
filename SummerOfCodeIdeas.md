@@ -13,18 +13,18 @@ If you are looking for how to get started with mlpack, see the [tutorials](http:
 
 For an application template, see the [Melange page](https://www.google-melange.com/gsoc/org2/google/gsoc2014/mlpack).
 
- * [Redesign save/load functionality (serialization)](#Redesign save/load functionality (serialization))
- * [Implement tree types](#Implement tree types)
- * [More diverse build slaves (OS X and Windows)](#More diverse build slaves (OS X and Windows))
- * [Profiling for further optimization](#Profiling for further optimization)
- * [Automatic bindings](#Automatic bindings)
- * [Fast k-centers Algorithm & Implementation](#Fast k-centers Algorithm & Implementation)
- * [Improvement of tree traversers](#Improvement of tree traversers)
- * [LMNN with LRSDP implementation](#LMNN with LRSDP implementation)
- * [Fixes to MVU and low-rank semidefinite programs](#Fixes to MVU and low-rank semidefinite programs)
- * [Manifold learning based on spectral methods](#Manifold learning based on spectral methods)
- * [Parallel stochastic optimization methods](#Parallel stochastic optimization methods)
- * [Essential Deep Learning Modules](#Essential Deep Learning Modules)
+ * [Redesign save/load functionality (serialization)](#redesign-saveload-functionality-serialization)
+ * [Implement tree types](#implement-tree-types)
+ * [More diverse build slaves (OS X and Windows)](#more-diverse-build-slaves-os-x-and-windows)
+ * [Profiling for further optimization](#profiling-for-further-optimization)
+ * [Automatic bindings](#automatic-bindings)
+ * [Fast k-centers Algorithm & Implementation](#fast-k-centers-algorithm--implementation)
+ * [Improvement of tree traversers](#improvement-of-tree-traversers)
+ * [LMNN with LRSDP implementation](#lmnn-with-lrsdp-implementation)
+ * [Fixes to MVU and low-rank semidefinite programs](#fixes-to-mvu-and-low-rank-semidefinite-programs)
+ * [Manifold learning based on spectral methods](#manifold-learning-based-on-spectral-methods)
+ * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
+ * [Essential Deep Learning Modules](#essential-deep-learning-modules)
 
 Redesign save/load functionality (serialization)
 ------------------------------------------------
