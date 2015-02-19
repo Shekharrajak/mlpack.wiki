@@ -7,7 +7,7 @@ In addition, these are not all of the possible projects which could be undertake
 
 At the bottom are a list of projects from 2013 and 2014 that aren't really applicable to this year, or were done.
 
-For more information on any of these projects, visit #mlpack in freenode (IRC) or email mlpack@cc.gatech.edu (see also http://lists.cc.gatech.edu/mailman/listinfo/mlpack ).
+For more information on any of these projects, visit #mlpack in freenode (IRC) or email mlpack@cc.gatech.edu (see also http://lists.cc.gatech.edu/mailman/listinfo/mlpack ).  It is probably worth consulting the mailing list archives first; many of these projects have been discussed extensively in previous years.  Also, it is probably not a great idea to contact mentors directly (this is why their emails are not given here); a public discussion on the mailing list is preferred, if you need help or more information.
 
 If you are looking for how to get started with mlpack, see the [tutorials](http://www.mlpack.org/tutorial.html) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
 
@@ -26,6 +26,8 @@ Redesign save/load functionality (serialization)
 
 **relevant tickets:** [#315](../issues/315), [#340](../issues/340)
 
+**potential mentor(s):** Ryan Curtin
+
 Implement tree types
 --------------------
 
@@ -38,6 +40,8 @@ Implement tree types
 **necessary knowledge:** Data structures, C++, knowledge of memory management
 
 **relevant tickets:** [#184](../issues/184), [#275](../issues/275), [#272](../issues/272), [#227](../issues/227), [#228](../issues/228), [#289](../issues/289)
+
+**potential mentor(s):** Ryan Curtin
 
 More diverse build slaves (OS X and Windows)
 --------------------------------------------
@@ -52,6 +56,8 @@ More diverse build slaves (OS X and Windows)
 
 **relevant tickets:** none are open at this time
 
+**potential mentor(s):** Ryan Curtin
+
 Profiling for further optimization
 ----------------------------------
 
@@ -64,6 +70,8 @@ Profiling for further optimization
 **necessary knowledge:** some machine learning familiarity, some CMake scripting
 
 **relevant tickets:** [#48](../issues/48)
+
+**potential mentor(s):** Ryan Curtin
 
 Automatic bindings
 ------------------
@@ -91,6 +99,8 @@ Fast k-centers Algorithm & Implementation
 
 **relevant tickets:** none open at this time
 
+**potential mentor(s):** Bill March
+
 Improvement of tree traversers
 ------------------------------
 
@@ -103,6 +113,8 @@ Improvement of tree traversers
 **necessary knowledge:** very in-depth C++ knowledge and understanding of tree structures; familiarity with machine learning methods is helpful
 
 **relevant tickets:** [#235](../issues/235)
+
+**potential mentor(s):** Ryan Curtin
 
 LMNN with LRSDP implementation
 ------------------------------
@@ -117,6 +129,8 @@ LMNN with LRSDP implementation
 
 **relevant tickets:** none open at this time
 
+**potential mentor(s):** Ryan Curtin, Stephen Tu
+
 Fixes to MVU and low-rank semidefinite programs
 -----------------------------------------------
 
@@ -127,6 +141,8 @@ Fixes to MVU and low-rank semidefinite programs
 **difficulty:** 10/10
 
 **necessary knowledge:** understanding of convexity and duality, knowledge of semidefinite programs, incredible determination and perseverance
+
+**potential mentor(s):** Ryan Curtin, Stephen Tu
 
 Manifold learning based on spectral methods
 -------------------------------------------
@@ -141,6 +157,8 @@ Manifold learning based on spectral methods
 
 **relevant tickets:** [#396](../issues/396)
 
+**potential mentor(s):** Stephen Tu
+
 Parallel stochastic optimization methods
 ----------------------------------------
 
@@ -152,6 +170,8 @@ Parallel stochastic optimization methods
 
 **necessary knowledge:** C++, experience with writing multithreaded programs, some background in convex optimization would also be helpful
 
+**potential mentor(s):** Stephen Tu
+
 Essential Deep Learning Modules
 ----------------------------------------
 
@@ -161,11 +181,13 @@ Essential Deep Learning Modules
 
 **difficulty:** 5/10
 
-**necessary knowledge:** a working knowledge of what nerual networks are, willingness to dive into some literature on the topic, basic C++
+**necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
 
 **relevant tickets:** none are open at this time
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
+
+**potential mentor(s):** Marcus Edel
 
 
 
