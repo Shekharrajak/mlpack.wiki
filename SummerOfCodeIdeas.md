@@ -25,6 +25,7 @@ For an application template, see the [Melange page](https://www.google-melange.c
  * [Manifold learning based on spectral methods](#manifold-learning-based-on-spectral-methods)
  * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
+ * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
 
 Redesign save/load functionality (serialization)
 ------------------------------------------------
@@ -202,6 +203,22 @@ Essential Deep Learning Modules
 
 **potential mentor(s):** Marcus Edel
 
+Alternatives to neighborhood-based collaborative filtering
+----------------------------------------------------------
+
+**description:** The past two years in Summer of Code have seen the addition of a highly flexible collaborative filtering framework to mlpack.  This framework offers numerous different types of matrix factorizations, and is likely the most flexible package for this (with respect to matrix factorizations).  However, the implementation uses k-nearest-neighbors to select its recommendations, whereas there are more options.  This project entails the investigation of alternatives (for example, weighted nearest neighbors and regression techniques) and the implementation of these alternatives in a flexible manner.
+
+**deliverable:** Implemented alternatives to k-NN for recommendation selection
+
+**difficulty:** 7/10
+
+**necessary knowledge:** experience with C++ and templates, knowledge of recommendation systems, willingness to read the literature
+
+**relevant tickets:** #406
+
+**references:** this paper is describes an alternative to k-NN recommendation selection: http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.129.4662&rep=rep1&type=pdf
+
+**potential mentor(s):** Ryan Curtin, Sumedh Ghaisas
 
 
 Old ideas for GSoC 2013
