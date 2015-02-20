@@ -214,7 +214,7 @@ Alternatives to neighborhood-based collaborative filtering
 
 **necessary knowledge:** experience with C++ and templates, knowledge of recommendation systems, willingness to read the literature
 
-**relevant tickets:** #406
+**relevant tickets:** [#406](../issues/406)
 
 **references:** this paper describes an alternative to k-NN recommendation selection: http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.129.4662&rep=rep1&type=pdf
 
