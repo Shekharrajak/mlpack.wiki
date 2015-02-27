@@ -26,6 +26,7 @@ For an application template, see the [Melange page](https://www.google-melange.c
  * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
+ * [Topic Modeling with LDA](#topic-modeling-with-lda)
 
 Redesign save/load functionality (serialization)
 ------------------------------------------------
@@ -220,6 +221,20 @@ Alternatives to neighborhood-based collaborative filtering
 
 **potential mentor(s):** Ryan Curtin, Sumedh Ghaisas
 
+Topic Modeling with LDA
+------------------------------------------------
+
+**description:** Before neural networks took over the world, people were very excited about probabilistic generative models. And rightfully so, as when we don't have huge amounts of labelled data (not everything is big data!), having a probabilistic model can make a difference. While probabilistic programming can be arbitrarily general (think [http://mc-stan.org/](Stan)), you pay for full generality during inference ([Hamiltonian monte carlo](http://www.cs.utoronto.ca/~radford/ftp/ham-mcmc.pdf), no thank you!) Luckily, for an interesting class of models, we *do* have efficient inference procedures (via [gibbs sampling](http://en.wikipedia.org/wiki/Gibbs_sampling) or [variational bayes methods](http://en.wikipedia.org/wiki/Variational_Bayesian_methods)). This project would bring mlpack into this space, by providing an efficient implementation of a very successful topic model known as [Latent Dirichlet Allocation](http://en.wikipedia.org/wiki/Latent_Dirichlet_allocation) (LDA). The basic LDA implementation is quite simple, but there are many fun spinoffs which can be explored afterwards (such as the non-parametric counterpart [HDP-LDA](http://www.cs.berkeley.edu/~jordan/papers/hierarchical-dp.pdf), other HDP models, parallel gibbs samplers, etc.)
+
+**deliverable:** A well tested LDA implementation and some cool examples to show off your fancy new graphical model!
+
+**difficulty:** 5/10
+
+**necessary knowledge:** Some knowledge about graphical models and gibbs sampling + markov chain monte carlo (MCMC) methods.
+
+**relevant tickets:** None at this time
+
+**potential mentor(s):** Stephen Tu
 
 Old ideas for GSoC 2013
 =======================
