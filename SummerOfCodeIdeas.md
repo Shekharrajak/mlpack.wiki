@@ -199,7 +199,7 @@ Essential Deep Learning Modules
 
 **necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
 
-**relevant tickets:** none are open at this time
+**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
 
