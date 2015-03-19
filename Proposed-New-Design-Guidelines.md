@@ -1,0 +1,49 @@
+Introduction
+============
+
+C++ is a very complicated language (especially C++11 and C++14), and we have many free choices when designing a library.  Therefore, it is a good idea to write up a document that details the basic design decisions for mlpack, so that we as developers may use this as a guide to keep the library's code and functionality coherent.  This is also a good place to start for contributors who want to develop large patches to be added to mlpack.  Contributors who only have simple changes to implement are probably best served by looking at the style guidelines.
+
+It is worth remembering that this is a guide, not a rulebook: everything written here is open to some amount of interpretation and the guidelines may apply to some situations well and some situations not at all.  When in doubt, start a conversation.  When you disagree with something written here or think it can be improved, start a conversation.  This is meant to be a living document, so nothing is set in stone---just Markdown.
+
+Goals of mlpack (plus a little history)
+=======================================
+
+The mlpack project was started around 2007 as "FASTLIB/MLPACK", a machine learning library for use by Alex Gray's FASTLab (http://www.fast-lab.org/) to implement their fast machine learning algorithms.  The types of problems considered were generally statistical tasks: nearest neighbor search, density estimation, range search, and so forth.  In addition to being a research delivery vehicle for the research of the FASTLab, the goal was to produce very high-speed implementations of these algorithms that could be used as building blocks for higher-level tasks.
+
+In 2009 and 2010, a complete code overhaul was started after an in-depth survey of the code.  This led to the design document "The Future of MLPACK": http://www.igglybob.com/mlpack_future.pdf.  That document, and the later papers (at the NIPS BigLearning workshop (http://www.ratml.org/pub/pdf/2011mlpack.pdf) and in JMLR (http://www.ratml.org/pub/pdf/2013mlpack.pdf)) formalizes four development goals of mlpack:
+
+* Implement scalable, fast machine learning algorithms 
+* Design an intuitive, simple API for users who are not C++ experts
+* Implement as large a collection as possible of machine learning methods
+* Provide cutting-edge machine learning algorithms that no other library does
+
+This last goal is somewhat in contrast to the scikit-learn project, which generally only implements stable, well-known algorithms.  mlpack can fill a niche by providing high-quality implementations of algorithms that just appeared in conferences or journals.  In those cases where mlpack is implementing well-known algorithms (i.e. SVMs or other standard techniques), we should strive to ensure that our implementation is faster than other implementations.  To ensure that, we may use the automatic benchmarking system; see https://www.github.com/zoq/benchmarks/.
+
+General Machine Learning Abstractions
+=====================================
+
+Machine learning algorithms can operate on a wide variety of data, including numerical, textual, and categorical data.  Because our underlying matrix type is an Armadillo matrix, which does not support textual or categorical data, we assume that all of our data is numerical and can be represented by a matrix (specifically, as an Armadillo matrix, whether it be sparse or dense).
+
+Usually, machine learning algorithms perform some predictive task: they may cluster a set of points; they may perform classification; they may estimate a density; they may find a nearest neighbor.  These are only some of the possible tasks that algorithms in mlpack may accomplish.  Other core components in mlpack include things like probability distributions, metrics, and kernels.
+
+For each of these pieces in mlpack, some preprocessing may be required or useful to accelerate the core functionality of the component, be it classification, nearest neighbor searching, density estimation, regression, evaluating a metric, estimating a probability distribution, or whatever else.  One example is that a Gaussian distribution can do some preprocessing to store the inverse of the covariance matrix, which accelerates the later estimation of probability at a given point.
+
+We will aim to perform the preprocessing in the constructor, re-calculate any preprocessing with accessors and mutators, and then perform the actual processing with a specific method (or set of methods).  To elaborate on each of these points:
+
+* The constructor of an mlpack object *must* return a _valid_ object which is ready to be used (and/or trained).  For a machine learning method, any training should not take place in the constructor: instead, constructing the object should set parameters to train with.
+
+* Any preprocessing should be done in the constructor.  This may range from simple calculations to the training of a machine learning model, depending on the machine learning model.
+
+* Members of the class should be modifiable through accessors and mutators; when necessary, a mutator should re-calculate any preprocessing that needs to be done.  Mutators should not incur re-training of a model (or re-estimation of parameters); the user should do that manually.
+
+* Machine learning algorithms that have a specific training step (for instance: logistic regression) should expose a `Train()` or `Estimate()` function.  Some machine learning algorithms will learn in batch while others will learn using a single point at a time.  Ideally, both interfaces (batch learning and single-instance learning) should be provided, and batch learning should re-train the model from scratch whereas single-instance learning should update the existing model.  The same applies for other components that need to be estimated (i.e. distributions).
+
+* Evaluation of a machine learning algorithm (functions like `Cluster()`, `Classify()`, `Regress()`, and `Predict()`) should have the same interface across all algorithms.  These should work on both a single point and many points at once, but in general this should be accomplishable via a single function that takes an Armadillo matrix; in the single-instance case, that matrix should have just one column.
+
+* Components of mlpack should be modular via templates, allowing the user to specify their own options.  In accordance with this, no constructor of an mlpack component should take parameters for a template member's constructor.  Instead, there should be a constructor which allows the user to pass in their own already-instantiated template member.
+
+C++ Features
+============
+
+Style Guidelines
+================
