@@ -45,5 +45,31 @@ We will aim to perform the preprocessing in the constructor, re-calculate any pr
 C++ Features
 ============
 
+Templates
+---------
+
+C++ templates are the means by which we achieve fast code.  The primary usage is via 'policy-based design', which allows us to write highly customizable code.  This is easiest to demonstrate with an example.  Consider the following code:
+
+```
+template<typename MetricType = EuclideanDistance>
+double CalculateAverageDistance(const arma::mat& data, MetricType& metric)
+{
+  // Calculate the average pairwise distance between points.
+  double result = 0.0;
+  for (size_t i = 0; i < data.n_cols; ++i)
+  {
+    for (size_t j = 0; j < data.n_cols; ++j)
+    {
+      if (i == j)
+        continue;
+      else
+        result += metric.Evaluate(data.col(i), data.col(j));
+    }
+  }
+}
+```
+
+This snippet allows the user to pass *any* `MetricType` class so long as it has an `Evaluate()` function which takes two Armadillo vector objects.  Therefore, a user can now use `CalculateAverageDistance()` with the default `EuclideanDistance`, any other metric provided by mlpack, or a metric that they have written themselves.
+
 Style Guidelines
 ================
