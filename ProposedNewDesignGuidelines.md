@@ -80,5 +80,49 @@ In general, we should avoid inheritance (or, at least, virtual inheritance) in d
 
 Compelling cases for inheritance should be considered carefully.  In order to keep the code consistent, we should be careful with the use of various C++ features: if a user is used to mlpack using templates for static polymorphism, then it is not good if that user suddenly encounters inheritance used to solve the same type of design problem in a different context.
 
+Multiple inheritance isn't used inside the mlpack codebase, and given the previous two paragraphs, is probably not necessary in light of the use of templates.
+
+References and pointers
+-----------------------
+
+Where possible, references are preferred; const references are for input parameters (when possible), and non-const references are for output parameters.  Only primitive types should ever be passed by value in a method call, so as to avoid unnecessary object copies.
+
+The use of references allows us to skip checks for NULL because we are making the assumption that the user is passing in a valid object.  Below is an example:
+
+```
+template<typename MetricType = EuclideanDistance>
+double CalculateOffsetAverageDistance(const arma::mat& data, MetricType& metric, const double offset)
+{
+  // Calculate the average pairwise distance between points.
+  double result = 0.0;
+  for (size_t i = 0; i < data.n_cols; ++i)
+  {
+    for (size_t j = 0; j < data.n_cols; ++j)
+    {
+      if (i == j)
+        continue;
+      else
+        result += metric.Evaluate(data.col(i), data.col(j)) + offset;
+    }
+  }
+}
+```
+
+In this case, all three parameters to the method are input, but we cannot label `MetricType` as const, because a call to `MetricType::Evaluate()` may be non-const -- for instance, if the class is counting how many times `Evaluate()` has been called.
+
+One instance where references don't make sense are with structures like trees.  Consider a simplified binary tree, given below:
+
+```
+struct SimpleTree
+{
+  SimpleTree* left;
+  SimpleTree* right;
+};
+```
+
+In this case, it does not make sense to have `left` and `right` be of type `SimpleTree&`, because various operators on the `SimpleTree` structure may modify the left and right children (for instance, rebalancing of a tree may attach a child somewhere else in the tree).  References can't be re-seated, so rebalancing a reference-based tree would be a nightmare.
+
+So, the general rule of thumb is: always try to use references, but when this isn't reasonably possible (i.e. when you may need to reassign), use pointers.
+
 Style Guidelines
 ================
