@@ -32,7 +32,7 @@ We will aim to perform the preprocessing in the constructor, re-calculate any pr
 
 * The constructor of an mlpack object *must* return a _valid_ object which is ready to be used (and/or trained).  For a machine learning method, any training should not take place in the constructor: instead, constructing the object should set parameters to train with.
 
-* Any preprocessing should be done in the constructor.  This may range from simple calculations to the training of a machine learning model, depending on the machine learning model.
+* Any preprocessing should be done in the constructor.  For example, the `GaussianDistribution` class calculates (1 / sigma^2) and stores that during preprocessing.
 
 * Members of the class should be modifiable through accessors and mutators; when necessary, a mutator should re-calculate any preprocessing that needs to be done.  Mutators should not incur re-training of a model (or re-estimation of parameters); the user should do that manually.
 
@@ -70,6 +70,15 @@ double CalculateAverageDistance(const arma::mat& data, MetricType& metric)
 ```
 
 This snippet allows the user to pass *any* `MetricType` class so long as it has an `Evaluate()` function which takes two Armadillo vector objects.  Therefore, a user can now use `CalculateAverageDistance()` with the default `EuclideanDistance`, any other metric provided by mlpack, or a metric that they have written themselves.
+
+Each time a template parameter is given with the intention of using policy-based design, it must be made clear in the documentation exactly what methods that template type should have and how they must work.  So, for instance, in the example above, the `MetricType` class should specify that an `Evaluate()` function is necessary, and also that `Evaluate()` between two points must return the evaluation of a valid metric (so, it must be nonnegative, symmetric, and satisfy the triangle inequality).
+
+Inheritance
+-----------
+
+In general, we should avoid inheritance (or, at least, virtual inheritance) in deference to templates (see above).  This is because virtual functions incur runtime overhead, and especially in critical inner loops where these functions are called many, many times, this overhead is non-negligible.
+
+Compelling cases for inheritance should be considered carefully.  In order to keep the code consistent, we should be careful with the use of various C++ features: if a user is used to mlpack using templates for static polymorphism, then it is not good if that user suddenly encounters inheritance used to solve the same type of design problem in a different context.
 
 Style Guidelines
 ================
