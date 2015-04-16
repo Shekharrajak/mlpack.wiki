@@ -197,5 +197,19 @@ class LogisticRegression
 
 In general, this type of pattern should be applied to prevent copies of constructor parameters, as well as allowing user flexibility: with this design, a user can create a default optimizer and modify its parameters via `Optimizer()`, or create their optimizer on their own and pass it in via the constructor.
 
+Requirements of each class
+--------------------------
+
+Each mlpack class should be serializable, via a `Serialize()` function with the signature:
+
+```
+template<typename Archive>
+void Serialize(Archive& ar, const unsigned int version);
+```
+
+The particular usage of this class follows the `boost::serialization` library guidelines.
+
+This serializability allows easy loading and saving of models.
+
 Style Guidelines
 ================
