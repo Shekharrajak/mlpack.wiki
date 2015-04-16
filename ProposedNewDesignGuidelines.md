@@ -151,5 +151,12 @@ Because template metaprogramming is confusing and hard to read, it is very impor
 
 There do exist some useful utilities for template metaprogramming in `src/mlpack/core/util/`.
 
+Exceptions
+----------
+
+We can use the same approach to exceptions that was documented in "The Future of mlpack".  The use of exceptions does not generally incur any significant runtime overhead.  In the context of machine learning algorithms, an exception will generally mean malformed data or erroneous code.  In this situation it is reasonable to throw an exception, since in general it's not really possible to recover from this situation.
+
+Exceptions shouldn't be used as a substitute for a success indicator, though; if a method can easily return `true` or `false` to indicate its convergence, there is no need to throw an exception when convergence does not occur.
+
 Style Guidelines
 ================
