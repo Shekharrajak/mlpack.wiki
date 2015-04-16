@@ -124,5 +124,32 @@ In this case, it does not make sense to have `left` and `right` be of type `Simp
 
 So, the general rule of thumb is: always try to use references, but when this isn't reasonably possible (i.e. when you may need to reassign), use pointers.
 
+Template metaprogramming and SFINAE
+-----------------------------------
+
+SFINAE (substitution failure is not an error) is in wide use throughout the mlpack codebase, in order to perform partial specializations.  So, here is an example, using some structures from Boost:
+
+```
+// This overload catches the case where T is a class.
+template<typename T>
+void Print(T& t,
+           const boost::enable_if<boost::is_class<T>>::type* = 0)
+{
+  std::cout << "T is a class!" << std::endl;
+}
+
+// This overload catches the case where T is not a class (it is a pointer, reference, or primitive type).
+template<typename T>
+void Print(T& t,
+           const boost::disable_if<boost::is_class<T>>::type* = 0)
+{
+  std::cout << "T is not a class!" << std::endl;
+}
+```
+
+Because template metaprogramming is confusing and hard to read, it is very important to be explicit in the documentation.  Here, each overload is documented for the cases that it catches.  If you are going to use template metaprogramming to solve a problem in mlpack, first make sure that the problem can't be solved in some easier way, and second make sure that all aspects of your solution are comprehensively documented.
+
+There do exist some useful utilities for template metaprogramming in `src/mlpack/core/util/`.
+
 Style Guidelines
 ================
