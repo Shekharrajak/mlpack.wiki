@@ -158,5 +158,44 @@ We can use the same approach to exceptions that was documented in "The Future of
 
 Exceptions shouldn't be used as a substitute for a success indicator, though; if a method can easily return `true` or `false` to indicate its convergence, there is no need to throw an exception when convergence does not occur.
 
+Class members
+-------------
+
+Any mlpack class should hold no more members internally than are absolutely necessary.  So, because each machine learning algorithm that has a training process will have a `Train()` method that takes the training dataset as input, then it is likely that the class does not need to hold a reference to the training dataset internally, because the training dataset is only used at training time.  (There are exceptions where this is not the case.)
+
+There are some cases where members need to be held internally, but copying these members would be costly, and holding a reference internally is not necessarily the best idea.  Consider the following example:
+
+```
+template<typename OptimizerType>
+class LogisticRegression;
+```
+
+This is a logistic regression class, which uses the OptimizerType optimizer to train the model.  But, it is possible that the OptimizerType class is quite large, or holds matrices internally, so we want to avoid copies.  At the same time, we want to hold an instantiated OptimizerType internally, because we will be using it.  The user should also be able to pass in their own OptimizerType to use.  This can be accomplished in the following way:
+
+```
+template<typename OptimizerType>
+class LogisticRegression
+{
+ public:
+  LogisticRegression(...) : optimizer(new OptimizerType()), ownsOptimizer(true), ... { ... }
+  LogisticRegression(..., OptimizerType& opt) : optimizer(&opt), ownsOptimizer(false), ... { ... }
+  ~LogisticRegression()
+  {
+    if (ownsOptimizer)
+      delete optimizer;
+    ...
+  }
+
+  const OptimizerType& Optimizer() const { return *optimizer; }
+  OptimizerType& Optimizer() { return *optimizer; }
+
+ private:
+  OptimizerType* optimizer;
+  bool ownsOptimizer;
+};
+```
+
+In general, this type of pattern should be applied to prevent copies of constructor parameters, as well as allowing user flexibility: with this design, a user can create a default optimizer and modify its parameters via `Optimizer()`, or create their optimizer on their own and pass it in via the constructor.
+
 Style Guidelines
 ================
