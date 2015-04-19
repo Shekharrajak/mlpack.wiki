@@ -133,7 +133,7 @@ SFINAE (substitution failure is not an error) is in wide use throughout the mlpa
 // This overload catches the case where T is a class.
 template<typename T>
 void Print(T& t,
-           const typename boost::enable_if<boost::is_class<T> >::type* = 0)
+           const typename std::enable_if<std::is_class<T>::value>::type* = 0)
 {
   std::cout << "T is a class!" << std::endl;
 }
@@ -141,7 +141,7 @@ void Print(T& t,
 // This overload catches the case where T is not a class (it is a pointer, reference, or primitive type).
 template<typename T>
 void Print(T& t,
-           const typename boost::disable_if<boost::is_class<T> >::type* = 0)
+           const typename std::enable_if<!std::is_class<T>::value>::type* = 0)
 {
   std::cout << "T is not a class!" << std::endl;
 }
