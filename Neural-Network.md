@@ -17,35 +17,48 @@ The present implementation can be broken down into the following components.
 
 The components and their implementation is further discussed.
 
-### Layer
+## Layer
 
-### Connections
+## Connections
 
 A connection links two layer. To be exact it links the output of the first layer to the input of the second layer. The connection has the ability to transform the information on the way to the second layer, e.g. by connecting only the diagonal elements or by multiplying with a constant factor. In addition, the connection also transmits the calculated errors backwards to the first layer.
 
 ```
-FullConnection<> connection(inputLayer, hiddenLayer, steepestDescentOptimizer);
+// Create a connection that connects every neuron from the input
+// layer with every neuron in the hidden layer.
+FullConnection<> connection(inputLayer, hiddenLayer);
+
+// Create a max pooling connection that connects every element
+// in the input layer with every element in the output layer.
+PoolingConnection<MaxPooling> connection(inputLayer, hiddenLayer);
 ```
 
-### Activation functions
-
-**LogisticFunction**
-
-Applies the logistic function element-wise to the input, thus outputting a tensor of the same dimension.
-
-The logistic function is defined as:
+## Activation functions
+The activation function is used to transform the activation level of a unit (neuron) into an output signal. There are a number of common activation functions in use. Every activation function implements the same interface, therefore the use of another activation function is straightforward:
 
 ```
-* f(x) = \frac{1}{1 + e^{-x}}
-* f'(x) = f(x) * (1 - f(x))
-* f^{-1}(y) = ln(\frac{y}{1-y})
+// Computes the logistic function.
+double x = LogisticFunction::fn(0.5);
+
+// Computes the first derivatives of the logistic function.
+double deriv = LogisticFunction::deriv(0.2);
+
+// Computes the inverse of the logistic function.
+double inv = LogisticFunction::inv(1);
+
+// Create a layer that uses the rectified linear unit (ReLU) function with 10 neurons.
+NeuronLayer<RectifierFunction> reluLayer(10);
+
+// Create a layer that uses the identity function with 4 x 4 neurons.
+NeuronLayer<IdentityFunction> identityLayer(4, 4);
 ```
+mlpack provides a number of existing activation functions which can be used in place of the default logistic function. These include:
 
 **IdentityFunction**
 
 Applies the identity function element-wise to the input, thus outputting a tensor of the same dimension.
 
-The logistic function is defined as:
+The identity function is defined as:
 
 ```
  * f(x) = x
@@ -97,6 +110,6 @@ The Tangens Hyperbolic function is defined as:
  * f^{-1}(x) &=& atan(x)
 ```
 
-### Init Rules
+## Init Rules
 
-### Optimizer
+## Optimizer
