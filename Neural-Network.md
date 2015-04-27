@@ -21,6 +21,12 @@ The components and their implementation is further discussed.
 
 ### Connections
 
+A connection links two layer. To be exact it links the output of the first layer to the input of the second layer. The connection has the ability to transform the information on the way to the second layer, e.g. by connecting only the diagonal elements or by multiplying with a constant factor. In addition, the connection also transmits the calculated errors backwards to the first layer.
+
+```
+FullConnection<> connection(inputLayer, hiddenLayer, steepestDescentOptimizer);
+```
+
 ### Activation functions
 
 **LogisticFunction**
