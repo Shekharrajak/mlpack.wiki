@@ -25,7 +25,7 @@ of the user.
 Each layer type defines two critical methods: `FeedForward()` and `FeedBackward()`
 
 * **FeedForward()**: Takes an input activation, and computes the corresponding output activation of the layer. In general the input and output activation are tensors. Please, refer to each layer specification for further information.
-* **FeedBackward()**: Performs a backpropagation step through the layer, with respect to the given input activation. In method makes the assumption that the FeedForward function has been called before, with the same activation.
+* **FeedBackward()**: Performs a backpropagation step through the layer, with respect to the given input activation. In method makes the assumption that the `FeedForward()` function has been called before, with the same activation.
 A layer with parameters computes the gradient stores it internally.
 
 In general a layer have two crucial responsibilities for the operation of the network: a forward pass that takes the inputs and produces the outputs, and a backward pass that takes the gradient with respect to the output, and computes the gradients with respect to the parameters and to the inputs, which are in turn back-propagated to other layers.
@@ -33,6 +33,33 @@ In general a layer have two crucial responsibilities for the operation of the ne
 Implementing or customising existing layer requires minimal effort
 
 Implementing a custom layer requires minimal effort by the user. Define or adjust the `FeedForward()`, and `FeedBackward()` method of the layer and it is ready to be used.
+
+Therefore implementing e.g. a Identity Layer is straightforward:
+
+```
+class IdentityLayer
+{
+  public:
+	IdentityLayer() { /* Nothing to do here */ }
+
+   template<typename DataType>
+   void FeedForward(const DataType& inputActivation,
+   					DataType& outputActivation)
+   {
+     IdentityFunction::fn(inputActivation, outputActivation);
+   }
+
+   template<typename DataType>
+   void FeedBackward(const DataType& inputActivation,
+                    const DataType& error,
+                    DataType& delta)
+  {
+    DataType derivative;
+    IdentityFunction::deriv(inputActivation, derivative);
+  	delta = error % derivative;
+  }
+}
+```
 
 ## Connections
 
