@@ -1,8 +1,8 @@
 Neural Network
 =======================
+The neural network framework in mlpack offers a simple, flexible API for simulating various neural network architectures within C++ applications.
 
-Introduction 
-------------
+The following examples detail a few ways in which the neural network infrastructure can  be used.
 
 Implementation
 --------------
