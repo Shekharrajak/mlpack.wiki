@@ -19,6 +19,21 @@ The components and their implementation is further discussed.
 
 ## Layer
 
+Layers are the bricks used to model all neural networks. Each layer is themselves a neural networks. Combined with other layer through connections a user can model various networks, limited only by the imagination
+of the user.
+
+Each layer type defines two critical methods: `FeedForward()` and `FeedBackward()`
+
+* **FeedForward()**: Takes an input activation, and computes the corresponding output activation of the layer. In general the input and output activation are tensors. Please, refer to each layer specification for further information.
+* **FeedBackward()**: Performs a backpropagation step through the layer, with respect to the given input activation. In method makes the assumption that the FeedForward function has been called before, with the same activation.
+A layer with parameters computes the gradient stores it internally.
+
+In general a layer have two crucial responsibilities for the operation of the network: a forward pass that takes the inputs and produces the outputs, and a backward pass that takes the gradient with respect to the output, and computes the gradients with respect to the parameters and to the inputs, which are in turn back-propagated to other layers.
+
+Implementing or customising existing layer requires minimal effort
+
+Implementing a custom layer requires minimal effort by the user. Define or adjust the `FeedForward()`, and `FeedBackward()` method of the layer and it is ready to be used.
+
 ## Connections
 
 A connection links two layer. To be exact it links the output of the first layer to the input of the second layer. The connection has the ability to transform the information on the way to the second layer, e.g. by connecting only the diagonal elements or by multiplying with a constant factor. In addition, the connection also transmits the calculated errors backwards to the first layer.
