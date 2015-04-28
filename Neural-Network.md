@@ -19,7 +19,7 @@ The components and their implementation is further discussed.
 
 ## Layer
 
-Layers are the bricks used to model all neural networks. Each layer is themselves a neural networks. Combined with other layer through connections a user can model various networks, limited only by the imagination
+Layers are the bricks used to model all neural networks. Layers convolve filters, pooling, nonlinearities like softmax transformation, sigmoid and other element-wise transformations, normalization, data loading and saving, etc. Each layer is themselves a neural networks. Combined with other layer through connections a user can model various networks, limited only by the imagination
 of the user.
 
 Each layer type defines two critical methods: `FeedForward()` and `FeedBackward()`
