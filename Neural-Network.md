@@ -175,6 +175,28 @@ The Tangens Hyperbolic function is defined as:
  * f^{-1}(x) &=& atan(x)
 ```
 
-## Init Rules
-
 ## Optimizer
+
+The optimizer address the general optimization problem of loss minimization. The responsibilities of learning the parameters are shared between the optimzer and the stored parameters whithin each layer.
+
+The optimizer:
+
+- iteratively optimizes by calling `FeedForward()` / `FeedBackward` and updating parameters
+(periodically) evaluates the test networks
+- snapshots the network state throughout the optimization to track the optimization process
+
+Each optimizer defines a single function, used to model the overall optimization process:
+
+```
+class Optimizer
+{
+ public:
+  iRPROPp() { /* Nothing to do here */ }
+
+  template<typename DataType>
+  void UpdateWeights(DataType& weights,
+                     const DataType& gradient,
+                     const double error)
+  { ... }
+}
+```
