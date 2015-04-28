@@ -1,6 +1,6 @@
 Neural Network
 =======================
-The neural network framework in mlpack offers a simple, flexible API for simulating various neural network architectures within C++ applications.
+Networks are compositional models that are represented in this framework as a collection of inter-connected layers. The network can be defined from the bottom to the top; from the input data to the loss function. The data and derivatives flow through the complete network implemented by the forward and backward passes. The complexity is fully encapsulated within each layer. The framework communicates with all modules through predefined interfaces. Implementing and comparing new algorithms and architectures is, therefore, straightforward and easy.
 
 The following examples detail a few ways in which the neural network infrastructure can  be used.
 
