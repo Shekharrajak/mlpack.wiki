@@ -63,7 +63,30 @@ class IdentityLayer
 
 ## Connections
 
-A connection links two layer. To be exact it links the output of the first layer to the input of the second layer. The connection has the ability to transform the information on the way to the second layer, e.g. by connecting only the diagonal elements or by multiplying with a constant factor. In addition, the connection also transmits the calculated errors backwards to the first layer.
+A connection links two layer. To be exact it links the output of the first layer to the input of the second layer. The connection has the ability to transform the information on the way to the second layer, e.g. by connecting only the diagonal elements or by multiplying with a constant factor. In addition, the connection also transmits the calculated errors backwards to the first layer. At the end the network is just a set of layers connected in a computation graph (directed acyclic graph), within all connections supplied the **FeedForward()** and **FeedBackward()** function.
+
+Therefore implementing e.g. a Identity Layer is straightforward:
+
+```
+class FullConnection
+{
+ public:
+  FullConnection() { /* Nothing to do here */ }
+
+  template<typename DataType>
+  void FeedForward(const DataType& input)
+  {
+    outputLayer.InputActivation() += input;
+  }
+
+  template<typename DataType>
+  void FeedForward(const DataType& input)
+  {
+    outputLayer.InputActivation() += (weights * input);
+  }
+```
+
+Using and tuning the implemented connections is straightforward:
 
 ```
 // Create a connection that connects every neuron from the input
