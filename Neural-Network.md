@@ -191,7 +191,7 @@ Each optimizer defines a single function, used to model the overall optimization
 class Optimizer
 {
  public:
-  iRPROPp() { /* Nothing to do here */ }
+  Optimizer() { /* Nothing to do here */ }
 
   template<typename DataType>
   void UpdateWeights(DataType& weights,
