@@ -30,7 +30,11 @@ For each of these pieces in mlpack, some preprocessing may be required or useful
 
 We will aim to perform the preprocessing in the constructor, re-calculate any preprocessing with accessors and mutators, and then perform the actual processing with a specific method (or set of methods).  To elaborate on each of these points:
 
-* The constructor of an mlpack object *must* return a _valid_ object which is ready to be used (and/or trained).  For a machine learning method, any training should not take place in the constructor: instead, constructing the object should set parameters to train with.
+* The constructor of an mlpack object *must* return a _valid_ object which is ready to be used (and/or trained).  For a machine learning method, any training should not take place in the constructor: instead, constructing the object should set parameters to train with (note that it is often useful to provide a constructor that calls a training function too).
+
+* mlpack objects should provide copy and move constructors; the copy constructor should have warnings in its documentation if the copy may be memory-intensive.
+
+* mlpack objects should be serializable via a `Serialize()` function (see the section on serialization).
 
 * Any preprocessing should be done in the constructor.  For example, the `GaussianDistribution` class calculates (1 / sigma^2) and stores that during preprocessing.
 
@@ -122,7 +126,7 @@ struct SimpleTree
 
 In this case, it does not make sense to have `left` and `right` be of type `SimpleTree&`, because various operators on the `SimpleTree` structure may modify the left and right children (for instance, rebalancing of a tree may attach a child somewhere else in the tree).  References can't be re-seated, so rebalancing a reference-based tree would be a nightmare.
 
-So, the general rule of thumb is: always try to use references, but when this isn't reasonably possible (i.e. when you may need to reassign), use pointers.
+So, the general rule of thumb is: always try to use references, but when this isn't reasonably possible (i.e. when you may need to reassign), use pointers.  Note that the use of references can make serialization difficult, so it is not always possible to cleanly use references.
 
 Template metaprogramming and SFINAE
 -----------------------------------
@@ -207,7 +211,9 @@ template<typename Archive>
 void Serialize(Archive& ar, const unsigned int version);
 ```
 
-The particular usage of this class follows the `boost::serialization` library guidelines.
+The particular usage of this class follows the `boost::serialization` library guidelines, and functions equivalently to the `serialize()` method in regular `boost::serialization` classes.  For coherence with the method naming guidelines, mlpack implements a shim (in `src/mlpack/core/data/`) that allows a `Serialize()` method to be used in place of a `serialize()` method.
+
+In order to serialize properly, most objects will need to avoid the use of references entirely, because serialization generally means that all data members must have their values changed (during loading, at least).  In those situations where references *must* be used, or where a default constructor is not available, it is possible to have `boost::serialization` load into a pointer; see `src/mlpack/core/tree/binary_space_tree/binary_space_tree_impl.hpp`.
 
 This serializability allows easy loading and saving of models.
 
