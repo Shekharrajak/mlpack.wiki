@@ -6,7 +6,7 @@ This wiki is meant to provide documentation for development-related tasks on Git
 
 * [LAPACK](http://www.netlib.org/lapack/)
 * [BLAS](http://netlib.org/blas/)
-* [Armadillo](http://arma.sourceforge.net) **>= 3.6.0**
+* [Armadillo](http://arma.sourceforge.net) **>= 4.100.0**
 * [LibXml2](http://xmlsoft.org/) **>= 2.6.0**
 * [Boost](http://boost.org) **>= 1.49** - `program_options`, `math_c99`, `unit_test_framework`, `random`, `heap`
 
