@@ -4,25 +4,24 @@
 There are some things to be done before a release which are easy to forget but shouldn't be forgotten.  A simple guide is here:
 
 1.  Ensure all supported configurations compile and the tests work on the build server.
-2.  Check the Windows build.
-3.  Branch trunk to tags/mlpack-x.y.z/ (using svn cp).
-4.  Document new features in HISTORY.txt, and don't forget to include ticket numbers where relevant.
-5.  Ensure authors/copyright files are correct in tags/mlpack-x.y.z/.
-6.  Modify CMakeLists.txt so the default is DEBUG=OFF and PROFILE=OFF.
-7.  Change PROJECT_NUMBER to x.y.z in Doxyfile.
-8.  Update versions in `src/mlpack/core/util/version.hpp`.
-8.  Remove any features which are not meant to be released.
-9.  Update `src/mlpack/CMakeLists.txt` so that VERSION and SOVERSION are right.
-10.  Add license to all files.
-11.  `svn export` the tag to a clean directory.
-12.  Build the .tar.gz: tar -cvzf mlpack-x.y.z.tar.gz mlpack-x.y.z.
-13.  Copy the .tar.gz to mlpack.org/files/.
-14.  Increment the version on the website index page.
-15.  Update history.html on mlpack website with newest changes.
-16.  Rebuild documentation for x.y.z and push to mlpack.org.
-17.  Send announcement to Fastlab list and post announcement on MLOSS.
-18.  Start the benchmark build and try to remember to check on it in two weeks (actually, this is probably the first thing you should do, but too late now, right?).
-19.  Drink.
+1.  Check the Windows build.
+1.  Ensure authors/copyright files are correct in tags/mlpack-x.y.z/.
+1.  Document new features in HISTORY.txt, and don't forget to include ticket numbers where relevant.
+1.  Either checkout release branch (mlpack-A.B.x) or create new branch from master if changes are significant enough.
+1.  Remove any features which are not meant to be released, and/or `git cherry-pick` from master or other branches as necessary.
+1.  Modify CMakeLists.txt so the default is DEBUG=OFF and PROFILE=OFF.
+1.  Change PROJECT_NUMBER to x.y.z in Doxyfile.
+1.  Update versions in `src/mlpack/core/util/version.hpp`.
+1.  Update `src/mlpack/CMakeLists.txt` so that VERSION and SOVERSION are right.
+1.  Add license to all files.
+1.  `git archive mlpack-A.B.x | gzip > mlpack-x.y.z.tar.gz`
+1.  Copy the .tar.gz to mlpack.org/files/.
+1.  Increment the version on the website index page.
+1.  Update history.html on mlpack website with newest changes.
+1.  Rebuild documentation for x.y.z and push to mlpack.org.
+1.  Send announcement to mlpack list and post announcement on MLOSS.
+1.  Start the benchmark build and try to remember to check on it in two weeks (actually, this is probably the first thing you should do, but too late now, right?).
+1.  Drink.
 
 Push to distributions
 ---------------------
