@@ -16,9 +16,10 @@ There are some things to be done before a release which are easy to forget but s
 1.  Add license to all files.
 1.  `git archive --prefix=mlpack-A.B.x/ mlpack-A.B.x | gzip > mlpack-x.y.z.tar.gz`
 1.  Copy the .tar.gz to mlpack.org/files/.
-1.  Increment the version on the website index page.
+1.  Increment the version on the website index page and download.html.
 1.  Update history.html on mlpack website with newest changes.
 1.  Rebuild documentation for x.y.z and push to mlpack.org.
+1.  Update docs.html with newest version.
 1.  Send announcement to mlpack list and post announcement on MLOSS.
 1.  Start the benchmark build and try to remember to check on it in two weeks (actually, this is probably the first thing you should do, but too late now, right?).
 1.  Drink.
