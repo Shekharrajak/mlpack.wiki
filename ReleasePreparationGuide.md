@@ -14,7 +14,7 @@ There are some things to be done before a release which are easy to forget but s
 1.  Update versions in `src/mlpack/core/util/version.hpp`.
 1.  Update `src/mlpack/CMakeLists.txt` so that VERSION and SOVERSION are right.
 1.  Add license to all files.
-1.  `git archive mlpack-A.B.x | gzip > mlpack-x.y.z.tar.gz`
+1.  `git archive --prefix=mlpack-A.B.x/ mlpack-A.B.x | gzip > mlpack-x.y.z.tar.gz`
 1.  Copy the .tar.gz to mlpack.org/files/.
 1.  Increment the version on the website index page.
 1.  Update history.html on mlpack website with newest changes.
