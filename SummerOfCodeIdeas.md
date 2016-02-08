@@ -15,6 +15,7 @@ For an application template, see the [Melange page](https://www.google-melange.c
 
  * [Redesign save/load functionality (serialization)](#redesign-saveload-functionality-serialization)
  * [Implement tree types](#implement-tree-types)
+ * [Neuroevolution algorithms](#neuroevolution-algorithms)
  * [More diverse build slaves (OS X and Windows)](#more-diverse-build-slaves-os-x-and-windows)
  * [Profiling for further optimization](#profiling-for-further-optimization)
  * [Automatic bindings](#automatic-bindings)
@@ -58,6 +59,37 @@ Implement tree types
 **relevant tickets:** [#184](../issues/184), [#275](../issues/275), [#272](../issues/272), [#227](../issues/227), [#228](../issues/228), [#289](../issues/289)
 
 **potential mentor(s):** Ryan Curtin
+
+Neuroevolution algorithms
+------------------------------------------------
+**description:** The Nintendo Entertainment System (NES) wasn't the first unforgettable gaming console most of us ever played, but with the unforgettable library of games it certainly made an iconic part of many of our childhoods. Countless hours spent in heated Mario Bros. matches, or battles against Dr. Wily's destructive robots in the Mega Man series. And who could forget their first foray into the magic world of The Legend of Zelda. This project revitalizes this passion and combines it with recent developments in evolutionary algorithms to train artificial neural networks to play some of the unforgettable games. In more detail, this project involves implementing different neuro-evolution algorithms applied to NES games for mlpack. A good project will select a handful of algorithms and implement them (with tests and documentation) over the course of the summer e.g.:
+
+- **CNE**: simple weight evolution over a topologically static neural network.
+- **CMA-ES**: Covariance Matrix Adaptation Evolutionary Strategy.
+- **NEAT**: evolution of weights and topology.
+- **HyperNEAT**: indirect encoding of network weights.
+
+The neuro-evolution algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
+ 
+<p align="center">
+<img src="https://urgs.org/marcus/pub/images/mariobros.gif" alt="Image of emulated Mario Bros">
+</p>
+
+We already have a running setup to remotely communicate with an NES emulator (get the current frame as a matrix, get the position, set input, etc.), we can also obtain a system that can be used to train the neural networks, but anything else need to be done.
+
+**difficulty:** 7/10
+
+**deliverable:** Implemented neuro-evolution algorithms and proof (via tests) that the algortihms work with mlpack's neural network structure.
+
+**necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
+
+**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
+
+**references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [HyperNEAT-GGP](http://nn.cs.utexas.edu/downloads/papers/hausknecht.gecco12.pdf), [Evolving Neural Networks through Augmenting Topologies](http://nn.cs.utexas.edu/?stanley:ec02)
+
+**potential mentor(s):** Marcus Edel
+
+
 
 More diverse build slaves (OS X and Windows)
 --------------------------------------------
