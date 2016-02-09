@@ -75,7 +75,7 @@ The neuro-evolution algorithms must be implemented according to the mlpack's neu
 <img src="https://urgs.org/marcus/pub/images/mariobros.gif" alt="Image of emulated Mario Bros">
 </p>
 
-We already have a running setup to remotely communicate with an NES emulator (FCEUX) (get the current frame as a matrix, get the position, set input, etc.), we can also obtain a system that can be used to train the neural networks, but anything else need to be done.
+*Note: We have set up an NES emulator (FCEUX) system. We already also have written some code to remotely communicate with the NES emulator, that allows a user to initiate a connection from their machine to our machine, and open up a port back to itself over this connection to e.g. get the current frame as a matrix, get the position, set input, etc. We can also obtain a system that can be used to train the neural networks.*
 
 **difficulty:** 7/10
 
