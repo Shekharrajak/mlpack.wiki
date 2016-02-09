@@ -83,6 +83,9 @@ The neuro-evolution algorithms must be implemented according to the mlpack's neu
 
 **necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
 
+**recommendations for preparing an application:**
+To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code. Students should at least go through the source code of existing neural network code to get a good idea of how much work would each algorithm involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+
 **relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [HyperNEAT-GGP](http://nn.cs.utexas.edu/downloads/papers/hausknecht.gecco12.pdf), [Evolving Neural Networks through Augmenting Topologies](http://nn.cs.utexas.edu/?stanley:ec02)
