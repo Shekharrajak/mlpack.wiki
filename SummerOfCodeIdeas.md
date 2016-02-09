@@ -13,7 +13,6 @@ If you are looking for how to get started with mlpack, see the [tutorials](http:
 
 For an application template, see the [Melange page](https://www.google-melange.com/gsoc/org2/google/gsoc2014/mlpack).
 
- * [Redesign save/load functionality (serialization)](#redesign-saveload-functionality-serialization)
  * [Implement tree types](#implement-tree-types)
  * [Neuroevolution algorithms](#neuroevolution-algorithms)
  * [More diverse build slaves (OS X and Windows)](#more-diverse-build-slaves-os-x-and-windows)
@@ -30,25 +29,10 @@ For an application template, see the [Melange page](https://www.google-melange.c
  * [Topic Modeling with LDA](#topic-modeling-with-lda)
  * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
 
-Redesign save/load functionality (serialization)
-------------------------------------------------
-
-**description:** mlpack has a variety of machine learning techniques and modeling techniques (for instance, Gaussian Mixture Models, Hidden Markov Models, and so forth).  Many of these techniques have complex state: Gaussian Mixture Models must store a vector of weights for each Gaussian and then a vector of `GaussianDistribution` objects, which each have their own internal state.  Currently, there does exist basic save/load functionality using libxml2 in `src/mlpack/core/util/save_restory_utility.hpp` (and related files).  Unfortunately, this has a number of problems: it does not store Armadillo matrices in a lossless format, it does not allow binary saving of models, and it does not allow users to save in arbitrary formats.  By the end of this project, the student should have improved or replaced the `SaveRestoreUtility` framework with one that can easily save and load different mlpack objects by calling a `Save()` and `Load()` function for each mlpack object.  Therefore, this will also entail the implementation of those `Save()` and `Load()` functions, as well as tests (potentially automatically generated) to ensure that these are working properly.
-
-**difficulty:** 4/10
-
-**deliverable:** A framework for saving and loading objects to different types of file formats, implemented `Save()` and `Load()` for each mlpack class, and tests for both of those things.
-
-**necessary knowledge:** Data structures, C++, basic familiarity with serialization techniques
-
-**relevant tickets:** [#315](../issues/315), [#340](../issues/340)
-
-**potential mentor(s):** Ryan Curtin
-
 Implement tree types
 --------------------
 
-**description:** mlpack focuses heavily on dual-tree algorithms, which each rely on a type of space tree (data structure).  These tree types include kd-trees, ball trees, cover trees, vantage point trees, R trees, R* trees, metric trees, principal axis trees, k-means trees, random projection trees, Bregman ball trees, UB trees, R+ trees, Hilbert trees, X trees, segment trees, interval trees, range trees, and others.  However mlpack only really implements kd-trees and cover trees (and arguably ball trees although support isn't very stable).  This project involves implementing other tree types for mlpack.  A good project will select a handful of tree types and implement them (with tests and documentation) over the course of the summer.  The trees must be implemented according to [this example interface](https://github.com/mlpack/mlpack/blob/master/src/mlpack/core/tree/example_tree.hpp) so that they work with any type of dual-tree algorithm.  In addition, this project could possibly contain a research component -- benchmarking runtimes of dual-tree algorithms when different types of trees are used.
+**description:** mlpack focuses heavily on dual-tree algorithms, which each rely on a type of space tree (data structure).  These tree types include kd-trees, ball trees, cover trees, vantage point trees, R trees, R* trees, metric trees, principal axis trees, k-means trees, random projection trees, Bregman ball trees, UB trees, R+ trees, Hilbert trees, X trees, segment trees, interval trees, range trees, and others.  However, mlpack only implements kd-trees, cover trees, ball trees, R trees, and R* trees.  This project involves implementing other tree types for mlpack.  A good project will select a handful of tree types and implement them (with tests and documentation) over the course of the summer.  The trees must be implemented according to [this example interface](https://github.com/mlpack/mlpack/blob/master/src/mlpack/core/tree/example_tree.hpp) so that they work with any type of dual-tree algorithm.  In addition, this project could possibly contain a research component -- benchmarking runtimes of dual-tree algorithms when different types of trees are used.
 
 **difficulty:** 5/10
 
