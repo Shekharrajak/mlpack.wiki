@@ -66,8 +66,8 @@ Neuroevolution algorithms
 
 - **CNE**: simple weight evolution over a topologically static neural network.
 - **CMA-ES**: Covariance Matrix Adaptation Evolutionary Strategy.
-- **NEAT**: evolution of weights and topology.
-- **HyperNEAT**: indirect encoding of network weights.
+- **NEAT**: evolution of weights and topology from simple initial structures.
+- **HyperNEAT**: indirect encoding of network weights, using Compositional Pattern Producing Networks.
 
 The neuro-evolution algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
  
