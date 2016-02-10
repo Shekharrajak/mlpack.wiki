@@ -77,7 +77,6 @@ To be able to work on this you should be familiar with the source code of mlpack
 **potential mentor(s):** Marcus Edel
 
 
-
 More diverse build slaves (OS X and Windows)
 --------------------------------------------
 
@@ -224,6 +223,37 @@ Being familiar with the mlpack codebase, especially with existing neural network
 **relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
+
+**potential mentor(s):** Marcus Edel
+
+We need to go deeper - GoogLeNet
+----------------------------------------
+
+**description:** Convolutional neural networks are the state-of-the-art algorithms for image classification. So it's not surprisingly, that almost everyone used some form of convolutional net for the annually held ImageNet competition. In 2012, it was won by DNNResearch using the convolutional neural network approach described in the paper by [Krizhevsky et al.](http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf) Last year the team named GoogLeNet placed first in the classification and detection challenges. The GoogLeNet team used a deep learning architecture that is more convolutional than previous network architectures which can increase the depth and width of the network without increasing significant the parameters, using a new module called inception. This project would involve implementing the components of the GoogLeNet architecture and afterwards evaluating the network on a smaller subset of the ImageNet data. While in principle, the basic implementation of the main module for the GoogLeNet the inception layer is quite simple, there are many fun spinoffs which has to be covered such as:
+
+- Addressing the problem of generating possible object locations for use in object recognition step. The GoogLeNet Team used the Selective Search algorithm, which combines the strength of both an exhaustive search and segmentation in combination with the multi-box approach.
+- Addressing the initialization of the network parameters. Since GoogLeNet contains over 100 individual models, the model initialization is tricky. Bad Initializations would produce no gradient for the learning process.
+- Addressing the special structure which isn't linear at all, there are auxiliary classifiers connected to the intermediate layers that get also back propagated, to and provide additional regularization.
+
+This project involves some really neat methods, and it would be great if mlpack provided a solid implementation of this architecture including a method to generate possible object locations.
+
+
+**deliverable:** Implemented GoogLeNet architecture including a method to generate possible object locations such as selective search and proof (via tests) that the algorithms work with mlpack's neural network structure.
+
+**difficulty:** 8/10
+
+**necessary knowledge:** Some background in deep learning would be very useful. While the actual algorithms are simple, to really understand, what is going on, requires some level of familiarity with the math. But detailed knowledge of the methods is not necessary - only a willingness to read some documentation and papers. Regardless, someone working on this project can expect to, over the course of the project, become at least somewhat familiar with state-of-the-art machine learning methods and how they work.
+
+**recommendations for preparing an application:**
+Being familiar with the mlpack codebase is important if you like to take up this idea. We suggest that you build the library and explore the functionality that needs to be touched during the summer. 
+Another step would be to review the documents below, and to provide comments/questions/ideas/tradeoffs/considerations in your application and outline the primary steps you would follow.
+
+**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
+
+**references:** 
+- [Going Deeper with Convolutions](http://arxiv.org/abs/1409.4842) Description of the deep convolutional neural network architecture named "Inception".
+- [Selective Search for Object Recognition](http://koen.me/research/pub/uijlings-ijcv2013-draft.pdf) Description of the selective search algorithm that addresses the problem of generating possible object locations.
+- [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
 
 **potential mentor(s):** Marcus Edel
 
