@@ -25,6 +25,7 @@ For an application template, see the [Melange page](https://www.google-melange.c
  * [Manifold learning based on spectral methods](#manifold-learning-based-on-spectral-methods)
  * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
+ * [We need to go deeper - GoogLeNet](#we-need-to-go-deeper---googlenet)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Topic Modeling with LDA](#topic-modeling-with-lda)
  * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
@@ -242,7 +243,7 @@ This project involves some really neat methods, and it would be great if mlpack 
 
 **difficulty:** 8/10
 
-**necessary knowledge:** Some background in deep learning would be very useful. While the actual algorithms are simple, to really understand, what is going on, requires some level of familiarity with the math. But detailed knowledge of the methods is not necessary - only a willingness to read some documentation and papers. Regardless, someone working on this project can expect to, over the course of the project, become at least somewhat familiar with state-of-the-art machine learning methods and how they work.
+**necessary knowledge:** Some background in deep learning would be very useful. While the actual algorithms are simple, to really understand, what is going on, requires some level of familiarity with the math. But detailed knowledge of the methods is not necessary - only a willingness to read some documentation and papers.
 
 **recommendations for preparing an application:**
 Being familiar with the mlpack codebase is important if you like to take up this idea. We suggest that you build the library and explore the functionality that needs to be touched during the summer. 
