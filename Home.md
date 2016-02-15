@@ -17,7 +17,7 @@ developer reference
 
  * [[Using CMake|UsingCMake]] -- Tutorial for using/modifying our CMake configuration.
  * Windows Build -- Tutorial for compiling **mlpack** on Windows.
- * [[Disign Guidelines|DesignGuidelines]] -- Coding style guidelines followed in **mlpack** code.
+ * [[Design Guidelines|DesignGuidelines]] -- Coding style guidelines followed in **mlpack** code.
  * [The Future of mlpack](http://www.igglybob.com/mlpack_future.pdf) -- **mlpack** design goals document (from 2010).
  * [Armadillo](http://arma.sourceforge.net) -- Project website for Armadillo; includes documentation.
  * [Jenkins](http://big.cc.gt.atl.ga.us) -- mlpack build server.
