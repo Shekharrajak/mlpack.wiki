@@ -22,12 +22,10 @@ For an application template, see the [Melange page](https://www.google-melange.c
  * [Improvement of tree traversers](#improvement-of-tree-traversers)
  * [LMNN with LRSDP implementation](#lmnn-with-lrsdp-implementation)
  * [Fixes to MVU and low-rank semidefinite programs](#fixes-to-mvu-and-low-rank-semidefinite-programs)
- * [Manifold learning based on spectral methods](#manifold-learning-based-on-spectral-methods)
  * [Parallel stochastic optimization methods](#parallel-stochastic-optimization-methods)
  * [Essential Deep Learning Modules](#essential-deep-learning-modules)
  * [We need to go deeper - GoogLeNet](#we-need-to-go-deeper---googlenet)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
- * [Topic Modeling with LDA](#topic-modeling-with-lda)
  * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
 
 Implement tree types
@@ -164,7 +162,7 @@ LMNN with LRSDP implementation
 
 **relevant tickets:** none open at this time
 
-**potential mentor(s):** Ryan Curtin, Stephen Tu
+**potential mentor(s):** Ryan Curtin
 
 Fixes to MVU and low-rank semidefinite programs
 -----------------------------------------------
@@ -177,22 +175,7 @@ Fixes to MVU and low-rank semidefinite programs
 
 **necessary knowledge:** understanding of convexity and duality, knowledge of semidefinite programs, incredible determination and perseverance
 
-**potential mentor(s):** Ryan Curtin, Stephen Tu
-
-Manifold learning based on spectral methods
--------------------------------------------
-
-**description:** Many manifold learning algorithms are actually quite similar and involve solving a sparse generalized eigenvalue problem. This covers LLE, Isomap, Laplacian eigenmaps, and MDS at the very least. This project would involve implementing a general framework for spectral based manifold learning techniques, as inspired by [Bengio et al 04](http://papers.nips.cc/paper/2461-out-of-sample-extensions-for-lle-isomap-mds-eigenmaps-and-spectral-clustering.pdf). 
-
-**deliverable:** A subfolder in methods called `manifold_learning` which contains implementations of LLE (and possibly its newer variants such as Hessian LLE), Isomap, and Laplacian eigenmaps. Some test cases showing that low dimensional structure can be recovered (note: this is hard!).
-
-**difficulty:** 5/10
-
-**necessary knowledge:** knowledge of C++ and a willingness to read the relevant literature on manifold learning. 
-
-**relevant tickets:** [#396](../issues/396)
-
-**potential mentor(s):** Stephen Tu
+**potential mentor(s):** Ryan Curtin
 
 Parallel stochastic optimization methods
 ----------------------------------------
@@ -205,7 +188,7 @@ Parallel stochastic optimization methods
 
 **necessary knowledge:** C++, experience with writing multithreaded programs, some background in convex optimization would also be helpful
 
-**potential mentor(s):** Stephen Tu
+**potential mentor(s):** Ryan Curtin
 
 Essential Deep Learning Modules
 ----------------------------------------
@@ -275,21 +258,6 @@ Alternatives to neighborhood-based collaborative filtering
 
 **potential mentor(s):** Ryan Curtin, Sumedh Ghaisas
 
-Topic Modeling with LDA
-------------------------------------------------
-
-**description:** Before neural networks took over the world, people were very excited about probabilistic generative models. And rightfully so, as when we don't have huge amounts of labelled data (not everything is big data!), having a probabilistic model can make a difference. While probabilistic programming can be arbitrarily general (think [Stan](http://mc-stan.org/)), you pay for full generality during inference ([Hamiltonian monte carlo](http://www.cs.utoronto.ca/~radford/ftp/ham-mcmc.pdf), no thank you!) Luckily, for an interesting class of models, we *do* have efficient inference procedures (via [gibbs sampling](http://en.wikipedia.org/wiki/Gibbs_sampling) or [variational bayes methods](http://en.wikipedia.org/wiki/Variational_Bayesian_methods)). This project would bring mlpack into this space, by providing an efficient implementation of a very successful topic model known as [Latent Dirichlet Allocation](http://en.wikipedia.org/wiki/Latent_Dirichlet_allocation) (LDA). The basic LDA implementation is quite simple, but there are many fun spinoffs which can be explored afterwards (such as the non-parametric counterpart [HDP-LDA](http://www.cs.berkeley.edu/~jordan/papers/hierarchical-dp.pdf), other HDP models, parallel gibbs samplers, etc.)
-
-**deliverable:** A well tested LDA implementation and some cool examples to show off your fancy new graphical model!
-
-**difficulty:** 5/10
-
-**necessary knowledge:** Some knowledge about graphical models and gibbs sampling + markov chain monte carlo (MCMC) methods.
-
-**relevant tickets:** None at this time
-
-**potential mentor(s):** Stephen Tu
-
 Low rank/sparse optimization using Frank-Wolfe
 ----------------------------------------------
 
@@ -303,7 +271,7 @@ Low rank/sparse optimization using Frank-Wolfe
 
 **relevant tickets:** None at this time
 
-**potential mentor(s):** Stephen Tu
+**potential mentor(s):** Ryan Curtin
 
 Old ideas for GSoC 2013
 =======================
