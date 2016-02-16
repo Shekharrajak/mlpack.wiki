@@ -7,6 +7,7 @@
   * [Jenkins](http://big.cc.gt.atl.ga.us)
 * Google Summer of Code
   * [[Summer Of Code Ideas|SummerOfCodeIdeas]]
+  * [[Application Guide|SummerOfCodeApplicationGuide]]
   * [Blog posts](http://mlpack.org/gsocblog/)
 * misc. reference
   * [[Release Preparation Guide|ReleasePreparationGuide]]
