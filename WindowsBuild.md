@@ -1,7 +1,9 @@
 **mlpack** On Windows
 =====================
 
-**mlpack**, while not designed with Windows as a specific target, can still be built and run on Windows without too much pain (with some exceptions).  This document details the steps necessary to get MLPACK compiled using Microsoft Visual Studio 2010.  (**Currently, mlpack will _only_ build on Visual Studio 2013 and newer because of C++11 support issues**.)
+**mlpack**, while not designed with Windows as a specific target, can still be built and run on Windows without too much pain (with some exceptions).  This document details the steps necessary to get mlpack compiled using Microsoft Visual Studio 2010.  (**Currently, mlpack will _only_ build on Visual Studio 2013 and newer because of C++11 support issues**.)
+
+For a possibly more up-to-date guide, see https://github.com/VespucciProject/MLPACK_for_MSVC.
 
 Unfortunately it seems that in some settings, **mlpack** will cause the Visual Studio compiler to issue C1001 errors (internal compiler errors; essentially bugs in the compiler): #219.  One solution is to use the Intel C++ compiler instead of the Visual Studio compiler.
 
@@ -25,7 +27,7 @@ Before **mlpack** can be installed, you'll need to get a few software packages. 
 CMake configuration
 -------------------
 
-Once you have all those prerequisites, open the CMake executable.  Give it the location of your MLPACK source and the directory you want to be a build directory (this should be a different directory; for more information on why, do a quick search on 'out-of-source builds' and why they are good).
+Once you have all those prerequisites, open the CMake executable.  Give it the location of your mlpack source and the directory you want to be a build directory (this should be a different directory; for more information on why, do a quick search on 'out-of-source builds' and why they are good).
 
 If you are lucky, when you hit 'Configure', CMake will give no errors and everything will work great.  However, this is unlikely.  The following variables can be set to help CMake find the location of important files:
 
