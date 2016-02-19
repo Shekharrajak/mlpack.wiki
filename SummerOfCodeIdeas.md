@@ -281,7 +281,7 @@ Approximate Nearest Neighbor Search
 The figure below is some output from the existing benchmarking system on exact nearest neighbor search (from http://mlpack.org/benchmarks.html ); ideally, this project should result in some similar nice figures.
 
 <p align="center">
-<img src="https://ratml.org/misc_img/knn-benchmarks.png" alt="mlpack kNN benchmarks">
+<img src="http://ratml.org/misc_img/knn-benchmarks.png" alt="mlpack kNN benchmarks">
 </p>
 
 **deliverable:** working approximate kNN code with tests, benchmarking scripts, benchmark comparison numbers and figures
