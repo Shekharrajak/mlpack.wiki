@@ -27,6 +27,9 @@ For an application template, see the [Application Guide](https://github.com/mlpa
  * [We need to go deeper - GoogLeNet](#we-need-to-go-deeper---googlenet)
  * [Alternatives to neighborhood-based collaborative filtering](#alternatives-to-neighborhood-based-collaborative-filtering)
  * [Low rank/sparse optimization using Frank-Wolfe](#low-ranksparse-optimization-using-frank-wolfe)
+ * [Approximate nearest neighbor search](#approximate-nearest-neighbor-search)
+ * [Dataset and experimentation tools](#dataset-and-experimentation-tools)
+ * [Decision trees](#decision-trees)
 
 Implement tree types
 --------------------
@@ -294,6 +297,44 @@ The figure below is some output from the existing benchmarking system on exact n
 
 **potential mentor(s):** Ryan Curtin, Bill March
 
+Dataset and experimentation tools
+---------------------------------
+
+**description:** I would say that 90% of any machine learning problem is getting the data into a workable format.  Real-world data is noisy, has missing values, is encoded improperly, is in weird formats, and has all kinds of other problems.  Diagnosing and fixing these issues, and then preparing the data for input into a machine learning system, is often the most time-consuming part of the process.  Usually, this is done with a conglomeration of Python tools (like pandas for instance), but it would be useful if mlpack users did not need to preprocess their data in other software tools before putting it into mlpack.  Thus, there are some useful pieces of functionality that could be added to mlpack:
+
+ * checking a dataset for loading problems and printing errors
+ * imputation strategies for missing variables
+ * splitting a dataset into a training and test set
+ * converting categorical features into binary features (or numeric features)
+
+There should be a C++ API for these tools, but also a command-line program that could be used.
+
+**deliverable:** command-line program for dataset tools and C++ API, plus extensive documentation and tutorials on how to use it
+
+**difficulty:** 3/10
+
+**necessary knowledge:** C++, preferably familiarity with data science workflows and tools
+
+**relevant tickets:** none at this time
+
+**potential mentor(s):** Ryan Curtin
+
+**recommendations for preparing an application:** This is an open-ended project and a student should identify in their proposal which problems they intend to solve and clearly illustrate how they intend to solve them.  Should this project be completed, it will likely see a high amount of use, so clear and comprehensive documentation is necessary.  That means that the project proposal should be equally clear on how each of these goals should be accomplished.  There is room for flexibility here, so, if the vision outlined above does not mesh with a vision that you have for this project, that's okay; let's discuss ideas!
+
+Decision trees
+--------------
+
+**description:** During Google Summer of Code 2014, Udit Saxena implemented decision stumps as part of his AdaBoost project.  More recently, an implementation of streaming decision trees (Hoeffding trees) has been added.  What would complement these things well would be to extend the implementation of decision stumps to full-blown decision trees (like ID3, CART, or C4.5).  This could be done in one of several ways: adapting the existing decision stump code, writing a new class, or adapting the tree construction algorithm in density estimation trees (`src/mlpack/methods/det/`) to handle arbitrary loss functions.  Other ideas might include implementation streaming Mondrian trees (http://papers.nips.cc/paper/5234-mondrian-forests-efficient-online-random-forests.pdf), but the overall goal here is to boost the number of classification techniques that mlpack has available.
+
+**deliverables:** implementation of decision trees or similar algorithms, with tests and benchmarks comparing against other libraries
+
+**difficulty:** 5/10
+
+**relevant tickets:** none open at this time
+
+**potential mentor(s):** Parikshit Ram, Nick Vasiloglou, Ryan Curtin
+
+**recommendations for preparing an application:** A good candidate should be familiar with all of the decision tree and density estimation tree functionality in mlpack, in order to make a good decision about how it could be refactored or integrated into one class (or if that is even possible).  API design is one of the most important things here, so the proposal should definitely have a section focusing on the API of the finished project.
 
 Old ideas for GSoC 2013
 =======================
