@@ -79,7 +79,7 @@ To be able to work on this you should be familiar with the source code of mlpack
 More diverse build slaves (OS X and Windows)
 --------------------------------------------
 
-**description:** mlpack has an automatic build server (Jenkins) running at http://big.cc.gt.atl.ga.us:8080/ and also has two Windows 7 build slaves (x32 and x64).  However, Jenkins is not configured properly to build mlpack on Windows.  Therefore, the correct Jenkins build rules for Windows systems need to be determined and put in place, so that each revision of mlpack can be built and tested on Windows.  In addition, a build server for OS X needs to be set up.  The hardware can be obtained but the installation of necessary packages and setup will need to be done.
+**description:** mlpack has an automatic build server (Jenkins) running at http://knife.lugatgt.org:8088/ and also has two Windows 7 build slaves (x32 and x64).  However, Jenkins is not configured properly to build mlpack on Windows.  Therefore, the correct Jenkins build rules for Windows systems need to be determined and put in place, so that each revision of mlpack can be built and tested on Windows.  In addition, a build server for OS X needs to be set up.  The hardware can be obtained but the installation of necessary packages and setup will need to be done.  Alternatively, it might be possible to use something like AppVeyor to test the Windows build without needing to maintain hardware on Jenkins.  A good project proposal will address the proposed setup and its advantages and disadvantages.
 
 **difficulty:** 5/10
 
@@ -272,6 +272,28 @@ Low rank/sparse optimization using Frank-Wolfe
 **relevant tickets:** None at this time
 
 **potential mentor(s):** Ryan Curtin
+
+Approximate Nearest Neighbor Search
+-----------------------------------
+
+**description:** mlpack provides an extensible, flexible exact nearest neighbor search implementation in the `src/mlpack/methods/neighbor_search/` directory.  This is a state-of-the-art implementation, with the ability to do dual-tree nearest neighbor search instead of single-tree nearest neighbor search, like other packages (i.e. FLANN, ANN, scikit-learn) do.  However, there is currently no support for approximate nearest neighbor search, despite the popularity of approximate nearest neighbor search.  This is a relatively simple extension to the existing `NeighborSearch` code.  This project would have two components: the first component would be the implementation of approximate nearest neighbor search and either modification of the existing `mlpack_allknn` program or implementation of a new approximate nearest neighbor search command-line program.  The second component would be working with the benchmarking system (https://github.com/zoq/benchmarks/) in order to produce rigorous comparisons between mlpack's approximate nearest neighbor search implementation and other libraries, such as FLANN, ANN, or LSHKIT (and even mlpack's LSH implementation).  Depending on the robustness of the comparisons, this could result in a nice publication exploring the empirical performance of approximate nearest neighbor search schemes as implemented by existing machine learning libraries.
+
+The figure below is some output from the existing benchmarking system on exact nearest neighbor search (from http://mlpack.org/benchmarks.html ); ideally, this project should result in some similar nice figures.
+
+<p align="center">
+<img src="https://ratml.org/misc_img/knn-benchmarks.png" alt="mlpack kNN benchmarks">
+</p>
+
+**deliverable:** working approximate kNN code with tests, benchmarking scripts, benchmark comparison numbers and figures
+
+**difficulty:** 6/10
+
+**necessary knowledge:** C++, Python, background on nearest neighbor search techniques
+
+**relevant tickets:** (have not filled this out yet)
+
+**potential mentor(s):** Ryan Curtin, Bill March
+
 
 Old ideas for GSoC 2013
 =======================
