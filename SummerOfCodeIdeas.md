@@ -11,7 +11,7 @@ For more information on any of these projects, visit #mlpack in freenode (IRC) o
 
 If you are looking for how to get started with mlpack, see the [tutorials](http://www.mlpack.org/tutorials.html) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
 
-For an application template, see the [Melange page](https://www.google-melange.com/gsoc/org2/google/gsoc2014/mlpack).
+For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
  * [Implement tree types](#implement-tree-types)
  * [Neuroevolution algorithms](#neuroevolution-algorithms)
