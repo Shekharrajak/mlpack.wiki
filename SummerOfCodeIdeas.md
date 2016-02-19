@@ -45,7 +45,7 @@ Implement tree types
 
 Neuroevolution algorithms
 ------------------------------------------------
-**description:** The Nintendo Entertainment System (NES) wasn't the first unforgettable gaming console most of us ever played, but with the unforgettable library of games it certainly made an iconic part of many of our childhoods. Countless hours spent in heated Mario Bros. matches, or battles against Dr. Wily's destructive robots in the Mega Man series. And who could forget their first foray into the magic world of The Legend of Zelda. This project revitalizes this passion and combines it with recent developments in evolutionary algorithms to train artificial neural networks to play some of the unforgettable games. In more detail, this project involves implementing different neuro-evolution algorithms applied to NES games for mlpack. A good project will select less than a a handful of algorithms and implement them (with tests and documentation) over the course of the summer e.g.:
+**description:** The Nintendo Entertainment System (NES) wasn't the first unforgettable gaming console most of us ever played, but with the unforgettable library of games it certainly made an iconic part of many of our childhoods. Countless hours spent in heated Mario Bros. matches, or battles against Dr. Wily's destructive robots in the Mega Man series. And who could forget their first foray into the magic world of The Legend of Zelda? This project revitalizes this passion and combines it with recent developments in evolutionary algorithms to train artificial neural networks to play some of the unforgettable games. In more detail, this project involves implementing different neuro-evolution algorithms applied to NES games for mlpack. A good project will select one or two algorithms and implement them (with tests and documentation) over the course of the summer, e.g.:
 
 - **CNE**: simple weight evolution over a topologically static neural network.
 - **CMA-ES**: Covariance Matrix Adaptation Evolutionary Strategy.
@@ -67,7 +67,7 @@ The neuro-evolution algorithms must be implemented according to the mlpack's neu
 **necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
 
 **recommendations for preparing an application:**
-To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code. Students should at least go through the source code of existing neural network code to get a good idea of how much work would each algorithm involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
 
 **relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
 
@@ -226,7 +226,7 @@ This project involves some really neat methods, and it would be great if mlpack 
 
 **difficulty:** 8/10
 
-**necessary knowledge:** Some background in deep learning would be very useful. While the actual algorithms are simple, to really understand, what is going on, requires some level of familiarity with the math. But detailed knowledge of the methods is not necessary - only a willingness to read some documentation and papers.
+**necessary knowledge:** Some background in deep learning would be very useful. While the actual algorithms are simple, to really understand what is going on requires some level of familiarity with the math. But detailed knowledge of the methods is not necessary - only a willingness to read some documentation and papers.
 
 **recommendations for preparing an application:**
 Being familiar with the mlpack codebase is important if you like to take up this idea. We suggest that you build the library and explore the functionality that needs to be touched during the summer. 
