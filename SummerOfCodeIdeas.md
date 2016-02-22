@@ -310,7 +310,7 @@ Dataset and experimentation tools
 There should be a C++ API for these tools, but also a command-line program that could be used.  Below is an example gif of what the interface might be able to do; this can be used as inspiration for a project proposal.
 
 <p align="center">
-<img src="http://ratml.org/misc_img/knn-benchmarks.png" alt="mlpack kNN benchmarks">
+<img src="http://ratml.org/misc_img/check-data-rec.gif" alt="mlpack kNN benchmarks">
 </p>
 
 **deliverable:** command-line program for dataset tools and C++ API, plus extensive documentation and tutorials on how to use it
