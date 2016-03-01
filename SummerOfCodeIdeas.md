@@ -61,7 +61,7 @@ The neuro-evolution algorithms must be implemented according to the mlpack's neu
 <img src="https://urgs.org/marcus/pub/images/mariobros.gif" alt="Image of emulated Mario Bros">
 </p>
 
-*Note: We have set up an NES emulator (FCEUX) system. We already also have written some code to remotely communicate with the NES emulator, that allows a user to initiate a connection from their machine to our machine, and open up a port back to itself over this connection to e.g. get the current frame as a matrix, get the position, set input, etc. We can also obtain a system that can be used to train the neural networks.*
+*Note: We have set up an NES emulator (FCEUX) system. We already also have written some code to remotely communicate with the NES emulator, that allows a user to initiate a connection from their machine to our machine, and open up a port back to itself over this connection to e.g. get the current frame as a matrix, get the position, set input, etc. We can also obtain a system that can be used to train the neural networks. You can find the code used to communicate with the NES emulator here: https://github.com/zoq/nes*
 
 **difficulty:** 7/10
 
@@ -70,7 +70,7 @@ The neuro-evolution algorithms must be implemented according to the mlpack's neu
 **necessary knowledge:** a working knowledge of what neural networks are, willingness to dive into some literature on the topic, basic C++
 
 **recommendations for preparing an application:**
-To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
+To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code and the code to communicate with the emulator. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
 
 **relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
 
