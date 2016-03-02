@@ -9,7 +9,7 @@ At the bottom are a list of projects from 2013 and 2014 that aren't really appli
 
 For more information on any of these projects, visit #mlpack in freenode (IRC) or email mlpack@cc.gatech.edu (see also http://lists.cc.gatech.edu/mailman/listinfo/mlpack ).  It is probably worth consulting the mailing list archives first; many of these projects have been discussed extensively in previous years.  Also, it is probably not a great idea to contact mentors directly (this is why their emails are not given here); a public discussion on the mailing list is preferred, if you need help or more information.
 
-If you are looking for how to get started with mlpack, see the [tutorials](http://www.mlpack.org/tutorials.html) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
+***If you are looking for how to get started with mlpack***, see the [get involved](http://www.mlpack.org/involved.html) page and the [tutorials](http://www.mlpack.org/tutorials.html) and try to compile and run simple mlpack programs.  Then, you could look at the list of issues on Github and maybe you can find an easy and interesting bug to solve.
 
 For an application template, see the [Application Guide](https://github.com/mlpack/mlpack/wiki/Google-Summer-of-Code-Application-Guide).
 
