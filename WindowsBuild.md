@@ -5,7 +5,7 @@
 
 For a possibly more up-to-date guide, see https://github.com/VespucciProject/MLPACK_for_MSVC.
 
-Unfortunately it seems that in some settings, **mlpack** will cause the Visual Studio compiler to issue C1001 errors (internal compiler errors; essentially bugs in the compiler): #219.  One solution is to use the Intel C++ compiler instead of the Visual Studio compiler.
+Unfortunately it seems that in some settings, **mlpack** will cause the Visual Studio compiler to issue C1001 errors (internal compiler errors; essentially bugs in the compiler): #219.  One solution is to use the Intel C++ compiler instead of the Visual Studio compiler. Another way on Windows is to use MSYS2 that is providing a precompiled version of mlpack and related dependencies. 
 
 Prerequisites
 -------------
@@ -66,6 +66,13 @@ $ cd mlpack/build/
 $ cmake ../
 $ make
 ```
+
+MSYS2 + QT
+
+If you are getting strange errors linking your QT application with mlpack library as, for example, "undefined reference to `mlpack::Log::Assert(bool, std::string const&)'", try changing your compiler... 
+
+At least in one case it has been reported that using compilers provided with Qt4.8.7 (g++ 4.8.2) & Qt5.5.0 (g++ 4.9.2) fails... while using g++ 5.3.0 was succesfull...
+
 
 Other Documentation
 -------------------
