@@ -68,6 +68,7 @@ $ make
 ```
 
 MSYS2 + QT
+----------
 
 If you are getting strange errors linking your QT application with mlpack library as, for example, "undefined reference to `mlpack::Log::Assert(bool, std::string const&)'", try changing your compiler... 
 
