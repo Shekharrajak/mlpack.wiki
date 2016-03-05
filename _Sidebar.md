@@ -11,4 +11,5 @@
   * [Blog posts](http://mlpack.org/gsocblog/)
 * misc. reference
   * [[Release Preparation Guide|ReleasePreparationGuide]]
+  * [[Building mlpack on Windows|WindowsBuild]]
   * [[Jenkins Slave Configuration|JenkinsSlaveConfiguration]]
