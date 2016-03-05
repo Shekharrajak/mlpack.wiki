@@ -21,6 +21,7 @@ There are some things to be done before a release which are easy to forget but s
 1.  Rebuild documentation for x.y.z and push to mlpack.org.
 1.  Update docs.html with newest version.
 1.  Send announcement to mlpack list and post announcement on MLOSS.
+1.  Add release notes to Github page.
 1.  Start the benchmark build and try to remember to check on it in two weeks (actually, this is probably the first thing you should do, but too late now, right?).
 1.  Drink.
 
