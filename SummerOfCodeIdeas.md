@@ -72,7 +72,7 @@ The neuro-evolution algorithms must be implemented according to the mlpack's neu
 **recommendations for preparing an application:**
 To be able to work on this you should be familiar with the source code of mlpack. We suggest that everyone who wishes to apply for this idea, try to compile the source code and explore the source code, especially the neural network code and the code to communicate with the emulator. Students should at least go through the source code of the existing neural network code to get a good idea of how much work each algorithm would involve. If you have more time, try to review the documents linked below, and in your application provide comments/questions/ideas/tradeoffs/considerations based on your brainstorming.
 
-**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
+**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414), [#555](../issues/555)
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/), [HyperNEAT-GGP](http://nn.cs.utexas.edu/downloads/papers/hausknecht.gecco12.pdf), [Evolving Neural Networks through Augmenting Topologies](http://nn.cs.utexas.edu/?stanley:ec02)
 
@@ -207,7 +207,7 @@ Essential Deep Learning Modules
 **recommendations for preparing an application:**
 Being familiar with the mlpack codebase, especially with existing neural network code is the first step if you wish to take up this task. We suggest that you build mlpack on your system and explore the functionalities. Take a look at the different layers and basic network structures. When you prepare your application, provide some comments/ideas/tradeoffs/considerations about your decision process, when choosing the models you want to implement over the summer.
 
-**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
+**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414), [#555](../issues/555)
 
 **references:** [Deep learning reading list](http://deeplearning.net/reading-list/), [Deep learning bibliography](http://memkite.com/deep-learning-bibliography/)
 
@@ -235,7 +235,7 @@ This project involves some really neat methods, and it would be great if mlpack 
 Being familiar with the mlpack codebase is important if you like to take up this idea. We suggest that you build the library and explore the functionality that needs to be touched during the summer. 
 Another step would be to review the documents below, and to provide comments/questions/ideas/tradeoffs/considerations in your application and outline the primary steps you would follow.
 
-**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414)
+**relevant tickets:** [#412](../issues/412), [#413](../issues/413), [#414](../issues/414), [#555](../issues/555)
 
 **references:** 
 - [Going Deeper with Convolutions](http://arxiv.org/abs/1409.4842) Description of the deep convolutional neural network architecture named "Inception".
