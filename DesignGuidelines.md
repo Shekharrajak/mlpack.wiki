@@ -255,6 +255,21 @@ class X
   // Stuff. 
 }; 
 ``` 
+
+Spacing for operators
+---------------------
+
+There should be a space between an operator and its argument.  For instance:
+
+```
+if (condition)
+```
+
+or in the case of a for loop,
+
+```
+for (i = 0; i < 10; ++i)
+```
  
 Line Length and Wrapping
 ------------------------
