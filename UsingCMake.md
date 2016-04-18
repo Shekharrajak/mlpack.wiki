@@ -1,3 +1,5 @@
+**Note: this wiki page is out of date, and probably isn't very useful for reference anymore.  It was written in 2010, and many things have changed since then.  So maybe it might be useful for you to read, but keep in mind that there are differences between what is written here and what is actually implemented in the CMake configuration now.  It may be more useful to refer to the current source code.**
+
 Using CMake with **mlpack**
 ===========================
 
