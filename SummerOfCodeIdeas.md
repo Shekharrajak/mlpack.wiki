@@ -58,7 +58,7 @@ Neuroevolution algorithms
 The neuro-evolution algorithms must be implemented according to the mlpack's neural network interface so that they work with various layer and network structures. In addition, this project could possibly contain a research component -- benchmarking runtimes of different algorithms with other existing implementations.
  
 <p align="center">
-<img src="https://urgs.org/marcus/pub/images/mariobros.gif" alt="Image of emulated Mario Bros">
+<img src="https://kurg.org/media/mariobros.gif" alt="Image of emulated Mario Bros">
 </p>
 
 *Note: We have set up an NES emulator (FCEUX) system. We already also have written some code to remotely communicate with the NES emulator, that allows a user to initiate a connection from their machine to our machine, and open up a port back to itself over this connection to e.g. get the current frame as a matrix, get the position, set input, etc. We can also obtain a system that can be used to train the neural networks. You can find the code used to communicate with the NES emulator here: https://github.com/zoq/nes*
