@@ -339,8 +339,10 @@ Constructor Initialization Lists
 We have already defined how parameters should be, but initialization lists should adhere to the line wrapping style with two tabs.  The same example is below:
 
 ```
-AllNN::AllNN(arma::mat& referencesIn, struct datanode* moduleIn,
-             bool aliasMatrix, bool naive) :
+AllNN::AllNN(arma::mat& referencesIn,
+             struct datanode* moduleIn,
+             bool aliasMatrix,
+             bool naive) :
     module(moduleIn),
     naive(naive),
     references(referencesIn.memptr(), referencesIn.n_rows,
