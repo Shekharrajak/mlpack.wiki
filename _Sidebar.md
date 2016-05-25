@@ -4,7 +4,7 @@
   * [[Design Guidelines|DesignGuidelines]]
   * [The Future of mlpack](http://www.igglybob.com/mlpack_future.pdf)
   * [Armadillo](http://arma.sourceforge.net)
-  * [Jenkins](http://big.cc.gt.atl.ga.us)
+  * [Travis](https://travis-ci.org/mlpack/mlpack)
 * Google Summer of Code
   * [[Summer Of Code Ideas|SummerOfCodeIdeas]]
   * [[Application Guide|Google Summer Of Code Application Guide]]
