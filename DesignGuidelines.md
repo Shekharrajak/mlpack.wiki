@@ -439,6 +439,16 @@ class Hilarious
 
 The convention, for now, is to pass an argument in the setter to permit data consistency checks before assigning the value.
 
+Pointers and reference placement
+--------------------------------
+
+Place the reference (`&`) or pointer (`*`) with the type, not with the variable:
+
+```
+const A& b; // not const A &b
+const C* d;
+```
+
 Casting
 -------
 
