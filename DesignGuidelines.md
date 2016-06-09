@@ -426,18 +426,18 @@ Use [camel casing](http://en.wikipedia.org/wiki/CamelCase) for all names.  Capit
 class Hilarious
 {
   private:
-    int aLaugh;
-    char aChuckle;
+    int laugh;
+    char chuckle;
     matrix& matr;
   public:
     Hilarious();
-    const int ALaugh() { return aLaugh; }
-    void ALaugh(int i) { aLaugh = i; }
+    const int Laugh() { return laugh; }
+    void Laugh(int i) { laugh = i; }
     const matrix& Matr() { return matr; }
 }
 ```
 
-The convention, for now, is to pass an argument in the setter to permit data consistency checks before assigning the value.
+It is your choice whether you want to provide a setter that takes the input as an argument (like `void Laugh(int i)`) or if you want to provide a setter that allows direct access (like `int& Laugh()`).  Generally the latter is used when it is not necessary to validate what the user is setting the value to (or if no processing is necessary on the value), and the former is used when validation or processing is necessary.
 
 Pointers and reference placement
 --------------------------------
