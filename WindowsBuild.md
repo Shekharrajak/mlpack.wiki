@@ -1,57 +1,122 @@
 **mlpack** On Windows
 =====================
 
-**mlpack**, while not designed with Windows as a specific target, can still be built and run on Windows without too much pain (with some exceptions).  This document details the steps necessary to get mlpack compiled using Microsoft Visual Studio 2010.  (**Currently, mlpack will _only_ build on Visual Studio 2013 and newer because of C++11 support issues**.)
+**mlpack**, while not designed with Windows as a specific target, can still be built and run on Windows without too much pain (with some exceptions).  This document details the steps necessary to get mlpack compiled using Microsoft Visual Studio 2015.  (**Currently, mlpack will _only_ build on Visual Studio 2015 and newer because of C++11 support issues**.)
 
-For a possibly more up-to-date guide, see https://github.com/VespucciProject/MLPACK_for_MSVC.
+Latest and verified guide how-to build **mlpack.2.0.3** on Windows can be found on blog of our contributor **keonkim**:
+http://keon.io/mlpack-on-windows.html
+
+**Warning**: Some packages have been updated i.e. boost version, the latest version is now 1.61 instead of 1.60.
+
+On github can be found other guide, see https://github.com/VespucciProject/MLPACK_for_MSVC which is not up-to-date right now.
 
 Unfortunately it seems that in some settings, **mlpack** will cause the Visual Studio compiler to issue C1001 errors (internal compiler errors; essentially bugs in the compiler): #219.  One solution is to use the Intel C++ compiler instead of the Visual Studio compiler. Another way on Windows is to use MSYS2 that is providing a precompiled version of mlpack and related dependencies. 
 
-Prerequisites
--------------
-
-Before **mlpack** can be installed, you'll need to get a few software packages.  First, you'll need a working compiler (in this case, I'm using Visual Studio).  Then, get the following packages below and install them (or place them) on your system:
-
- * CMake; the Windows installer (found [here](http://www.cmake.org/cmake/resources/software.html)) will work just fine.
-
- * Boost (you can get this from [BoostPro](http://www.boostpro.com/download/); I don't recommend trying to compile and install Boost yourself.  The components of Boost we use are **Program Options**, **Random**, **Heap**, **Math (C99)**, and the **Unit Test Framework** (or Boost.Test).  Be sure to install the versions which are right for your compiler.
-
- * Armadillo (>= 3.6.0).  You can download this from the [Armadillo website](http://arma.sourceforge.net).  You will probably have to build this yourself; when you configure it with CMake, ensure that it links against LAPACK and BLAS.  The Armadillo directory contains a LAPACK and BLAS library in `examples/lib_win32/`.  Armadillo for Windows is not very polished, so in my case I just modified `include/armadillo_bits/config.hpp` to tell Armadillo I had LAPACK and BLAS, and then later told MLPACK to link against the LAPACK and BLAS libraries given in `examples/lib_win32`.  If you install Armadillo in `C:\Program Files\Armadillo\`, CMake will have an easy time finding it later on.  Be sure that armadillo.lib (not armadillo.dll) is built, because you need to link against armadillo.lib.
-
- * ZLIB (or just zlib1.dll).  You don't actually need anything more than just zlib1.dll on your system somewhere; if you don't have it, you can get it from the [ZLIB download page](http://gnuwin32.sourceforge.net/packages/zlib.htm).
-
- * iconv (or just iconv.h and iconv.dll).  Similar to ZLIB, you need the library, but in this case you also need the header file `iconv.h`.  If you don't have it, you can get it from the [iconv download page](http://gnuwin32.sourceforge.net/packages/libiconv.htm).
-
- * LibXml2 (>= 2.6.0).  This is the package which uses iconv and zlib.  You can get it from [Igor Zlatkovic's site](ftp://ftp.zlatkovic.com/libxml/).
-
-CMake configuration
--------------------
-
-Once you have all those prerequisites, open the CMake executable.  Give it the location of your mlpack source and the directory you want to be a build directory (this should be a different directory; for more information on why, do a quick search on 'out-of-source builds' and why they are good).
-
-If you are lucky, when you hit 'Configure', CMake will give no errors and everything will work great.  However, this is unlikely.  The following variables can be set to help CMake find the location of important files:
-
-* **ARMADILLO_LIBRARY**: the location of libarmadillo.lib or armadillo.lib (FILEPATH).
-* **ARMADILLO_INCLUDE_DIR**: the directory containing the `armadillo` header file and `armadillo_bits` directory (PATH).
-* **LAPACK_LIBRARY**: the location of the LAPACK library (FILEPATH).  Remember, Armadillo ships with `examples/lib_win32/lapack_win32_MT.lib`.
-* **BLAS_LIBRARY**: the location of the BLAS library (FILEPATH).  Remember, Armadillo ships with `examples/lib_win32/blas_win32_MT.lib`.
-* **BOOST_ROOT**: root of Boost installation directory.  If you specify this, you probably don't need to specify either of the other BOOST_ variables (PATH).
-* **BOOST_INCLUDEDIR**: where the Boost include files are located (PATH).
-* **BOOST_LIBRARYDIR**: where the Boost library files are located (PATH).
-* **ICONV_HEADER**: location of iconv.h (FILEPATH).
-* **ICONV_LIBRARY**: location of iconv.dll (FILEPATH).
-* **LIBXML2_INCLUDE_DIR**: location of libxml2 includes (PATH).
-* **LIBXML2_LIBRARIES**: location of libxml2.lib (FILEPATH) (sometimes it is necessary to link against libxml2_a.lib).
- * **ZLIB_LIBRARY**: location of zlib1.dll (FILEPATH).
-
-When all these variables are set right, CMake should configure the project successfully.  Then, hit 'Generate' to generate the solution files.
-
-Open the generated solution file, and you should be good to go!
-
-Using **mlpack** in other applications
+Using **mlpack** in other applications under Visual Studio 2015
 --------------------------------------
 
 If you want to write your own application and link **mlpack** against it, you will need to add the include directories of **mlpack** to your project and add mlpack.lib to the libraries you link against.
+
+Let's do it accordingly to **keonkim**'s guide.
+
+### **Prerequisites**
+
+First of all ```OpenBLAS``` libraries should be copied to ```C:/Windows/System32/``` and those are:
+
+<pre>
+~\OpenBLAS.0.2.14.1\lib\native\bin\x64\libgcc_s_seh-1.dll
+~\OpenBLAS.0.2.14.1\lib\native\bin\x64\libgfortran-3.dll
+~\OpenBLAS.0.2.14.1\lib\native\bin\x64\libopenblas.dll
+~\OpenBLAS.0.2.14.1\lib\native\bin\x64\libquadmath-0.dll
+</pre>
+
+or
+
+<pre>
+~/OpenBLAS.0.2.14.1/lib/native/bin/x32/libgcc_s_seh-1.dll
+~/OpenBLAS.0.2.14.1/lib/native/bin/x32/libgfortran-3.dll
+~/OpenBLAS.0.2.14.1/lib/native/bin/x32/libopenblas.dll
+~/OpenBLAS.0.2.14.1/lib/native/bin/x32/libquadmath-0.dll
+</pre>
+
+And also ```libopenblas.dll.a``` from:
+
+<pre>
+~/OpenBLAS.0.2.14.1/lib/native/lib/x64/libopenblas.dll.a
+</pre>
+
+**Warning**: This is of course optional, but it's easier then include each one as ```Additional Dependency```
+
+### **1. Create New Project**
+
+Create new project and paste example code from mlpack tutorials <a href="http://mlpack.org/docs/mlpack-2.0.3/doxygen.php?doc=iodoc.html">"mlpack Input and Output"</a>
+
+<a href="http://sj.uploads.im/fjXUv.png">SCREEN SHOT</a>
+
+**Warning<sup>1</sup>**: Remember to change ```Solution Configuration``` to ```Debug/Release``` & ```Solution Platform```  to ```x64/x86``` - it's dependent from how mlpack & armadillo was build.
+
+**Warning<sup>2</sup>**: Don't forget to include ```#include "stdafx.h"``` & ```#include <iostream>``` or just copy <a href="http://pastebin.com/Z8HaUZsW">THIS</a> paste.
+
+### **2. Compiler Additional Include Directories**
+
+Go to ```Project``` > ```Properties``` > ```C/C++``` > ```General```and add mlpack, armadillo and boost include directories:
+
+<pre>
+~/armadillo-7.400.1/include
+~/boost.1.61.0.0/lib/native/include
+~/mlpack-2.0.3/build/include
+</pre>
+
+<a href="http://sl.uploads.im/pQt3T.png">SCREEN SHOT</a>
+
+### **3. Compiler Additional Library Directories**
+
+The following folder is optional for easier including all libraries in ```VS15```:
+
+<pre>
+C:/projects/libs
+</pre>
+which consists of:
+<pre>
+mlpack.lib/dll (depends on how mlpack and armadillo target was compiled)
+armadillo.lib/dll (same as above)
+~/boost_math_c99-vc140.1.60.0.0/lib/native/address-model-64/lib/*
+~/boost_program_options-vc140.1.60.0.0/lib/native/address-model-64/lib/*
+~/boost_unit_test_framework-vc140.1.60.0.0/lib/native/address-model-64/lib/*
+~/boost_serialization-vc140.1.60.0.0/lib/native/address-model-64/lib/*
+~/boost_random-vc140.1.60.0.0/lib/native/address-model-64/lib/*
+</pre>
+
+Go to ```Project``` > ```Properties``` > ```Linker``` > ```General``` and add ```C:/projects/libs```
+
+<a href="http://sj.uploads.im/gWevV.png">SCREEN SHOT</a>
+
+### **4. Linker Additional Dependencies**
+
+Go to ```Project``` > ```Properties``` > ```Linker``` > ```Input``` and add ```C:/libraries/mlpack.lib```
+
+<a href="http://sm.uploads.im/CeuiN.png">SCREEN SHOT</a>
+
+**Warning**: Additional Dependencies (```mlpack.lib``` or ```mlpack.dll```) should point to the same ```.lib```/```.dll``` from Additional Library Directories (```C:/libraries/mlpack.lib``` or ```C:/libraries/mlpack.dll```)
+
+### **5. Compile & Run**
+
+Output should be:
+<pre>
+[WARN ] A warning!
+[WARN ] Made it!
+Press any key to continue . . .
+</pre>
+
+<a href="http://sl.uploads.im/gfZCa.png">SCREEN SHOT</a>
+
+or in verbose mode with ```-v``` as input argument for application:
+
+<a href="http://sl.uploads.im/M90nI.png">SCREEN SHOT</a>
+
+This can be done by going to ```Project``` > ```Properties``` > ```Debugging``` and setting ```Command Arguments```: ```-v```
+
+<a href="http://sj.uploads.im/21Nhv.png">SCREEN SHOT</a>
 
 Further Thoughts
 ----------------
@@ -80,6 +145,7 @@ Other Documentation
 
 More information might be found in the following Windows-related tickets:
 
+* #613
 * #200
 * #211
 * #212
