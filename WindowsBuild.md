@@ -112,6 +112,23 @@ Press any key to continue . . .
 
 or in verbose mode with ```-v``` as input argument for application:
 
+<pre>
+[INFO ] Some test informational output.
+[WARN ] A warning!
+[WARN ] Made it!
+[INFO ]
+[INFO ] Execution parameters:
+[INFO ]   help: false
+[INFO ]   info: ""
+[INFO ]   verbose: true
+[INFO ]   version: false
+[INFO ]
+[INFO ] Program timers:
+[INFO ]   some_timer: 0.002928s
+[INFO ]   total_time: 0.004584s
+Press any key to continue . . .
+</pre>
+
 <a href="http://sl.uploads.im/M90nI.png">SCREEN SHOT</a>
 
 This can be done by going to ```Project``` > ```Properties``` > ```Debugging``` and setting ```Command Arguments```: ```-v```
