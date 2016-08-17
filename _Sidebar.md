@@ -1,6 +1,7 @@
 * [[Home|Home]]
 * Developer Reference
   * [[Using CMake|UsingCMake]]
+  * [[Windows Build|WindowsBuild]]
   * [[Design Guidelines|DesignGuidelines]]
   * [The Future of mlpack](http://www.igglybob.com/mlpack_future.pdf)
   * [Armadillo](http://arma.sourceforge.net)
