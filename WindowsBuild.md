@@ -147,7 +147,7 @@ Press any key to continue . . .
 Setting the ```-v``` option (and others) can be done by going to ```Project``` > ```Properties``` > ```Debugging``` and setting ```Command Arguments```: ```-v```
 
 <p align="center">
-<img src="https://kurg.org/media/windows_build_7.png" alt="Windows build step 7">
+<img src="https://kurg.org/media/windows_build_8.png" alt="Windows build step 8">
 </p>
 
 Further Thoughts
