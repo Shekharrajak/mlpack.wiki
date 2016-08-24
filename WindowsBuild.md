@@ -3,12 +3,12 @@
 
 **mlpack**, while not designed with Windows as a specific target, can still be built and run on Windows without too much pain (with some exceptions).  This document details the steps necessary to get mlpack compiled using Microsoft Visual Studio 2015.  (**Currently, mlpack will _only_ build on Visual Studio 2015 and newer because of C++11 support issues**.)
 
-Latest and verified guide how-to build **mlpack.2.0.3** on Windows can be found on blog of our contributor **keonkim**:
+The latest and verified guide how-to build **mlpack 2.0.3** on Windows can be found on blog of our contributor **keonkim**:
 http://keon.io/mlpack-on-windows.html
 
-**Warning**: Some packages have been updated i.e. boost version, the latest version is now 1.61 instead of 1.60.
+**Warning**: Some dependencies have been updated; i.e., Boost: the latest version is now 1.61 instead of 1.60.  So you may need to update the instructions accordingly.
 
-On github can be found other guide, see https://github.com/VespucciProject/MLPACK_for_MSVC which is not up-to-date right now.
+Other guides are also on Github; see https://github.com/VespucciProject/MLPACK_for_MSVC, which is not up-to-date right now.
 
 Unfortunately it seems that in some settings, **mlpack** will cause the Visual Studio compiler to issue C1001 errors (internal compiler errors; essentially bugs in the compiler): #219.  One solution is to use the Intel C++ compiler instead of the Visual Studio compiler. Another way on Windows is to use MSYS2 that is providing a precompiled version of mlpack and related dependencies. 
 
@@ -17,11 +17,11 @@ Using **mlpack** in other applications under Visual Studio 2015
 
 If you want to write your own application and link **mlpack** against it, you will need to add the include directories of **mlpack** to your project and add mlpack.lib to the libraries you link against.
 
-Let's do it accordingly to **keonkim**'s guide.
+Let's do it according to **keonkim**'s guide.
 
 ### **Prerequisites**
 
-First of all ```OpenBLAS``` libraries should be copied to ```C:/Windows/System32/``` and those are:
+First of all the ```OpenBLAS``` libraries should be copied to ```C:/Windows/System32/``` and those are:
 
 <pre>
 ~\OpenBLAS.0.2.14.1\lib\native\bin\x64\libgcc_s_seh-1.dll
@@ -101,7 +101,8 @@ Go to ```Project``` > ```Properties``` > ```Linker``` > ```Input``` and add ```C
 
 ### **5. Compile & Run**
 
-Output should be:
+Once the program is compiled and run, the output should be:
+
 <pre>
 [WARN ] A warning!
 [WARN ] Made it!
@@ -110,7 +111,7 @@ Press any key to continue . . .
 
 <a href="http://sl.uploads.im/gfZCa.png">SCREEN SHOT</a>
 
-or in verbose mode with ```-v``` as input argument for application:
+or if you run the program in verbose mode with ```-v``` as an input argument:
 
 <pre>
 [INFO ] Some test informational output.
@@ -131,7 +132,7 @@ Press any key to continue . . .
 
 <a href="http://sl.uploads.im/M90nI.png">SCREEN SHOT</a>
 
-This can be done by going to ```Project``` > ```Properties``` > ```Debugging``` and setting ```Command Arguments```: ```-v```
+Setting the ```-v``` option (and others) can be done by going to ```Project``` > ```Properties``` > ```Debugging``` and setting ```Command Arguments```: ```-v```
 
 <a href="http://sj.uploads.im/21Nhv.png">SCREEN SHOT</a>
 
