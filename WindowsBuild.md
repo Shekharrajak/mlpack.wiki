@@ -45,7 +45,7 @@ And also ```libopenblas.dll.a``` from:
 ~/OpenBLAS.0.2.14.1/lib/native/lib/x64/libopenblas.dll.a
 </pre>
 
-**Warning**: This is of course optional, but it's easier then include each one as ```Additional Dependency```
+**Note**: This step is of course optional, but it's easier than including each library as an ```Additional Dependency```.
 
 ### **1. Create New Project**
 
@@ -67,7 +67,9 @@ Go to ```Project``` > ```Properties``` > ```C/C++``` > ```General```and add mlpa
 ~/mlpack-2.0.3/build/include
 </pre>
 
-<a href="http://sl.uploads.im/pQt3T.png">SCREEN SHOT</a>
+<p align="center">
+<img src="http://sl.uploads.im/pQt3T.png" alt="screenshot">
+</p>
 
 ### **3. Compiler Additional Library Directories**
 
