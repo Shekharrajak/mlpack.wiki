@@ -3,7 +3,7 @@
 
 **mlpack**, while not designed with Windows as a specific target, can still be built and run on Windows without too much pain (with some exceptions).  This document details the steps necessary to get mlpack compiled using Microsoft Visual Studio 2015.  (**Currently, mlpack will _only_ build on Visual Studio 2015 and newer because of C++11 support issues**.)
 
-The latest and verified guide how-to build **mlpack 2.0.3** on Windows can be found on blog of our contributor **keonkim**:
+The latest and verified guide how-to build **mlpack 2.0.3** on Windows can be found on the blog of our contributor **keonkim**:
 http://keon.io/mlpack-on-windows.html
 
 **Warning**: Some dependencies have been updated; i.e., Boost: the latest version is now 1.61 instead of 1.60.  So you may need to update the instructions accordingly.
