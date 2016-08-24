@@ -51,7 +51,9 @@ And also ```libopenblas.dll.a``` from:
 
 Create new project and paste example code from mlpack tutorials <a href="http://mlpack.org/docs/mlpack-2.0.3/doxygen.php?doc=iodoc.html">"mlpack Input and Output"</a>
 
-<a href="http://sj.uploads.im/fjXUv.png">SCREEN SHOT</a>
+<p align="center">
+<img src="https://kurg.org/media/windows_build_1.png" alt="Windows build step 1">
+</p>
 
 **Warning<sup>1</sup>**: Remember to change ```Solution Configuration``` to ```Debug/Release``` & ```Solution Platform```  to ```x64/x86``` - it's dependent from how mlpack & armadillo was build.
 
@@ -68,7 +70,7 @@ Go to ```Project``` > ```Properties``` > ```C/C++``` > ```General```and add mlpa
 </pre>
 
 <p align="center">
-<img src="http://sl.uploads.im/pQt3T.png" alt="screenshot">
+<img src="https://kurg.org/media/windows_build_2.png" alt="Windows build step 2">
 </p>
 
 ### **3. Compiler Additional Library Directories**
@@ -91,13 +93,17 @@ armadillo.lib/dll (same as above)
 
 Go to ```Project``` > ```Properties``` > ```Linker``` > ```General``` and add ```C:/projects/libs```
 
-<a href="http://sj.uploads.im/gWevV.png">SCREEN SHOT</a>
+<p align="center">
+<img src="https://kurg.org/media/windows_build_3.png" alt="Windows build step 3">
+</p>
 
 ### **4. Linker Additional Dependencies**
 
 Go to ```Project``` > ```Properties``` > ```Linker``` > ```Input``` and add ```C:/libraries/mlpack.lib```
 
-<a href="http://sm.uploads.im/CeuiN.png">SCREEN SHOT</a>
+<p align="center">
+<img src="https://kurg.org/media/windows_build_4.png" alt="Windows build step 4">
+</p>
 
 **Warning**: Additional Dependencies (```mlpack.lib``` or ```mlpack.dll```) should point to the same ```.lib```/```.dll``` from Additional Library Directories (```C:/libraries/mlpack.lib``` or ```C:/libraries/mlpack.dll```)
 
@@ -111,7 +117,9 @@ Once the program is compiled and run, the output should be:
 Press any key to continue . . .
 </pre>
 
-<a href="http://sl.uploads.im/gfZCa.png">SCREEN SHOT</a>
+<p align="center">
+<img src="https://kurg.org/media/windows_build_5.png" alt="Windows build step 5">
+</p>
 
 or if you run the program in verbose mode with ```-v``` as an input argument:
 
@@ -132,11 +140,15 @@ or if you run the program in verbose mode with ```-v``` as an input argument:
 Press any key to continue . . .
 </pre>
 
-<a href="http://sl.uploads.im/M90nI.png">SCREEN SHOT</a>
+<p align="center">
+<img src="https://kurg.org/media/windows_build_6.png" alt="Windows build step 6">
+</p>
 
 Setting the ```-v``` option (and others) can be done by going to ```Project``` > ```Properties``` > ```Debugging``` and setting ```Command Arguments```: ```-v```
 
-<a href="http://sj.uploads.im/21Nhv.png">SCREEN SHOT</a>
+<p align="center">
+<img src="https://kurg.org/media/windows_build_7.png" alt="Windows build step 7">
+</p>
 
 Further Thoughts
 ----------------
